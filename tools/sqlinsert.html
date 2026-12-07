@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON → SQL INSERT — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Gera INSERTs SQL a partir de um array JSON, com escape correto. Para Postgres e SQL Server.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/sqlinsert.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">JSON · SQL</span>
+    <h1>JSON → <span>SQL INSERT</span></h1>
+    <p class="lead">Cola um array JSON e gera os INSERTs — com aspas escapadas, NULL, boolean e números certos.</p>
+  </section>
+  <div class="row">
+    <div class="col"><label for="tabela">Nome da tabela</label>
+      <input class="field" id="tabela" value="lancamentos" autocomplete="off"></div>
+    <div class="col"><label for="modo">Formato</label>
+      <select class="field" id="modo"><option value="multiplo" selected>Um INSERT, várias linhas</option><option value="individual">Um INSERT por linha</option></select></div>
+  </div>
+  <label for="entrada">JSON (array de objetos)</label>
+  <textarea class="field" id="entrada" spellcheck="false" placeholder='[{"artista":"Wes","faixa":"Use Somebody (Wes edit)"}]'></textarea>
+  <button class="btn" id="btn-gerar" type="button">Gerar INSERT</button>
+  <button class="btn ghost" id="btn-exemplo" type="button">Exemplo</button>
+  <button class="btn ghost" id="btn-copiar" type="button">Copiar resultado</button>
+  <button class="btn ghost" id="btn-limpar" type="button">Limpar</button>
+  <div class="out" id="saida" hidden></div>
+  <p class="hint">Revise antes de rodar em produção. Tudo local: os dados nunca saem do navegador.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/sqlinsert.js"></script>
+</body>
+</html>

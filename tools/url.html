@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL encode/decode — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Codifica e decodifica URLs e quebra a query string em tabela. Tudo no navegador.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/url.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">URL</span>
+    <h1>URL <span>encode / decode</span></h1>
+    <p class="lead">Codifica, decodifica e quebra a query string em chave/valor — sem mandar a URL pra lugar nenhum.</p>
+  </section>
+  <label for="entrada">URL ou texto</label>
+  <textarea class="field" id="entrada" spellcheck="false" placeholder="https://cenablumenau.com.br/artista.html?artista=Wes"></textarea>
+  <div class="check" role="group" aria-label="Modo de codificação">
+    <label><input type="radio" name="modo" value="componente" checked> componente (encodeURIComponent)</label>
+    <label><input type="radio" name="modo" value="url"> URL inteira (encodeURI)</label>
+  </div>
+  <button class="btn" id="btn-codificar" type="button">Codificar</button>
+  <button class="btn ghost" id="btn-decodificar" type="button">Decodificar</button>
+  <button class="btn ghost" id="btn-query" type="button">Quebrar query</button>
+  <button class="btn ghost" id="btn-exemplo" type="button">Exemplo</button>
+  <button class="btn ghost" id="btn-copiar" type="button">Copiar resultado</button>
+  <button class="btn ghost" id="btn-limpar" type="button">Limpar</button>
+  <div class="out" id="saida" hidden></div>
+  <div id="tabela"></div>
+  <p class="hint">Tudo local: a URL nunca sai do navegador.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/url.js"></script>
+</body>
+</html>

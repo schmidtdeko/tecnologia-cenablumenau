@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decodificador JWT e Base64 — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Decodifica JWT (header, payload, expiração) e codifica/decodifica Base64 no navegador.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/jwt.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">JWT · Base64</span>
+    <h1>Decodificador <span>JWT e Base64</span></h1>
+    <p class="lead">Decodifica o token sem verificar a assinatura — nunca cole o segredo aqui. A expiração (<code>exp</code>) é mostrada em data legível.</p>
+  </section>
+  <label for="jwt">Token JWT</label>
+  <textarea class="field" id="jwt" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.…"></textarea>
+  <button class="btn" id="btn-jwt" type="button">Decodificar JWT</button>
+  <button class="btn ghost" id="btn-jwt-exemplo" type="button">Exemplo</button>
+  <button class="btn ghost" id="btn-jwt-limpar" type="button">Limpar</button>
+  <div class="out" id="jwt-out" hidden></div>
+
+  <h2><span class="n">02</span>Base64</h2>
+  <label for="b64">Texto ou Base64</label>
+  <textarea class="field" id="b64" spellcheck="false" placeholder="Texto claro ou aW50ZWdyYWRv…"></textarea>
+  <button class="btn" id="btn-b64-enc" type="button">Codificar → Base64</button>
+  <button class="btn ghost" id="btn-b64-dec" type="button">Decodificar Base64 →</button>
+  <button class="btn ghost" id="btn-b64-copiar" type="button">Copiar resultado</button>
+  <button class="btn ghost" id="btn-b64-limpar" type="button">Limpar</button>
+  <div class="out" id="b64-out" hidden></div>
+  <p class="hint">Tudo local. Base64 não é criptografia — qualquer um decodifica.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/jwt.js"></script>
+</body>
+</html>

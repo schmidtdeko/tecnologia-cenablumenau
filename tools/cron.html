@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parser de Cron — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Explica uma expressão cron em português e mostra as próximas 5 execuções. Para n8n e GitHub Actions.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/cron.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">Cron</span>
+    <h1>Parser <span>de Cron</span></h1>
+    <p class="lead">“Quando isso roda?” — explica a expressão em português e lista as próximas 5 execuções, no seu fuso.</p>
+  </section>
+  <label for="entrada">Expressão cron <span>(minuto hora dia-do-mês mês dia-da-semana)</span></label>
+  <input class="field" id="entrada" spellcheck="false" placeholder="0 9 * * *" autocomplete="off">
+  <p class="hint">Atalhos: @hourly, @daily, @weekly, @monthly, @yearly. Campos aceitam *, listas (1,3,5), intervalos (1-5) e passos (*/15). Nomes em inglês abreviados (jan, seg, etc.) também valem.</p>
+  <div class="check">
+    <button class="btn ghost btn-mini" type="button" data-cron="0 9 * * *">todo dia 9h</button>
+    <button class="btn ghost btn-mini" type="button" data-cron="*/15 * * * *">a cada 15 min</button>
+    <button class="btn ghost btn-mini" type="button" data-cron="0 0 * * 1">segunda 0h</button>
+    <button class="btn ghost btn-mini" type="button" data-cron="0 9 1 * *">dia 1, 9h</button>
+  </div>
+  <button class="btn" id="btn-exemplo" type="button">Exemplo</button>
+  <button class="btn ghost" id="btn-limpar" type="button">Limpar</button>
+  <div class="out" id="saida" hidden></div>
+  <p class="hint">Tudo local: nada é enviado para nenhum servidor.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/cron.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de UUID, senha e hash — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Gera UUID v4, senha forte e hash SHA-256/MD5 no navegador, sem rede.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/gerador.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">UUID · Senha · Hash</span>
+    <h1>Gerador <span>UUID, senha e hash</span></h1>
+    <p class="lead">UUID v4, senha forte e hash — gerados localmente, sem rede e sem registro. O SHA-256 precisa de HTTPS ou localhost.</p>
+  </section>
+  <div class="row">
+    <div class="col">
+      <label for="tam-senha">Tamanho da senha</label>
+      <input class="field" id="tam-senha" type="number" min="8" max="64" value="20">
+    </div>
+    <div class="col check">
+      <label><input type="checkbox" id="simbolos" checked> incluir símbolos (!@#$…)</label>
+    </div>
+  </div>
+  <button class="btn" id="btn-uuid" type="button">Gerar UUID v4</button>
+  <button class="btn" id="btn-senha" type="button">Gerar senha forte</button>
+  <button class="btn ghost" id="btn-copiar" type="button">Copiar resultado</button>
+  <button class="btn ghost" id="btn-limpar" type="button">Limpar</button>
+
+  <h2><span class="n">02</span>Hash de um texto</h2>
+  <label for="hash-entrada">Texto <span>(não cole senha aqui — hash não é armazenamento seguro de senha)</span></label>
+  <input class="field" id="hash-entrada" type="text" autocomplete="off" placeholder="ex.: cena-blumenau">
+  <button class="btn" id="btn-hash" type="button">Gerar SHA-256 + MD5</button>
+  <div class="out" id="saida" hidden></div>
+  <p class="hint">MD5 é só para checagem legada. Para senha, use bcrypt/argon2 no servidor — nunca MD5 ou SHA-256 puro.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/gerador.js"></script>
+</body>
+</html>

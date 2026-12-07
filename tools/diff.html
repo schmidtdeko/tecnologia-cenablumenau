@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador de texto — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Compara dois textos linha a linha e mostra o que foi adicionado, removido ou mantido. Tudo no navegador.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/diff.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">Diff</span>
+    <h1>Comparador <span>de texto</span></h1>
+    <p class="lead">Cola os dois textos e vê linha a linha o que mudou — útil depois de um deploy ou de editar uma query.</p>
+  </section>
+  <div class="row">
+    <div class="col"><label for="texto-a">Texto A (original)</label>
+      <textarea class="field" id="texto-a" spellcheck="false" placeholder="Versão antiga…"></textarea></div>
+    <div class="col"><label for="texto-b">Texto B (novo)</label>
+      <textarea class="field" id="texto-b" spellcheck="false" placeholder="Versão nova…"></textarea></div>
+  </div>
+  <button class="btn" id="btn-comparar" type="button">Comparar</button>
+  <button class="btn ghost" id="btn-trocar" type="button">Trocar A ↔ B</button>
+  <button class="btn ghost" id="btn-exemplo" type="button">Exemplo</button>
+  <button class="btn ghost" id="btn-limpar" type="button">Limpar</button>
+  <div class="out" id="saida" hidden></div>
+  <p class="hint">Tudo local: os textos nunca saem do navegador.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/diff.js"></script>
+</body>
+</html>

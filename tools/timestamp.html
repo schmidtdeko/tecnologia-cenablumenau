@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de timestamp — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Converte epoch/Unix timestamp para data em America/Sao_Paulo e UTC, e data para epoch.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/timestamp.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">Timestamp</span>
+    <h1>Conversor <span>de timestamp</span></h1>
+    <p class="lead">Epoch ↔ data e hora, com fuso <code>America/Sao_Paulo</code> e UTC lado a lado.</p>
+  </section>
+  <label for="epoch">Epoch / Unix timestamp</label>
+  <input class="field" id="epoch" type="number" inputmode="numeric" placeholder="ex.: 1733952000">
+  <div class="check">
+    <label><input type="radio" name="unidade" value="s" checked> segundos</label>
+    <label><input type="radio" name="unidade" value="ms"> milissegundos</label>
+  </div>
+  <button class="btn" id="btn-epoch" type="button">Converter</button>
+  <button class="btn ghost" id="btn-agora" type="button">Agora</button>
+  <div class="out" id="epoch-out" hidden></div>
+
+  <h2><span class="n">02</span>Data → epoch</h2>
+  <label for="data">Data e hora <span>(horário local do navegador)</span></label>
+  <input class="field" id="data" type="datetime-local">
+  <button class="btn" id="btn-data" type="button">Converter para epoch</button>
+  <div class="out" id="data-out" hidden></div>
+  <button class="btn ghost" id="btn-limpar" type="button">Limpar tudo</button>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/timestamp.js"></script>
+</body>
+</html>
