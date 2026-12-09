@@ -56,10 +56,10 @@ node /tmp/teste-hub-fase2.js   # harness de testes da Fase 2
 
 No ar em `https://tecnologia.cenablumenau.com.br/`, servido pelo GitHub Pages a
 partir da branch `main` (root) do repositório
-`schmidtdeko/tecnologia-cenablumenau`.
+`<usuario>/tecnologia-cenablumenau`.
 
 - Domínio: arquivo `CNAME` na raiz com `tecnologia.cenablumenau.com.br`.
-- DNS: no Registro.br, `CNAME  tecnologia  →  schmidtdeko.github.io`.
+- DNS: no Registro.br, `CNAME  tecnologia  →  <usuario>.github.io`.
 - Para publicar uma mudança: commit e push na `main`; o Pages reconstrói sozinho.
 - Conferir `https://tecnologia.cenablumenau.com.br/`, `/mural.html` e cada ferramenta.
 

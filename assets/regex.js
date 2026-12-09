@@ -76,7 +76,7 @@ if (typeof document !== 'undefined') {
     ['input', 'change'].forEach(function (ev) { padrao.addEventListener(ev, run); texto.addEventListener(ev, run); });
     document.querySelectorAll('input[name="flag"]').forEach(function (c) { c.addEventListener('change', run); });
     $('btn-exemplo').addEventListener('click', function () {
-      padrao.value = '\\b(\\w+)@(\\w+\\.com\\.br)\\b'; texto.value = 'fala com deko@cenablumenau.com.br ou suporte@lincros.com.br'; run();
+      padrao.value = '\\b(\\w+)@(\\w+\\.com\\.br)\\b'; texto.value = 'fala com contato@exemplo.com.br ou suporte@empresa.com.br'; run();
     });
     $('btn-limpar').addEventListener('click', function () { padrao.value = ''; texto.value = ''; saida.hidden = true; lista.innerHTML = ''; contagem.textContent = ''; $('explicacao').textContent = ''; });
     $('btn-copiar').addEventListener('click', function () { if (padrao.value) copyText(padrao.value, $('btn-copiar')); });
