@@ -18,7 +18,7 @@
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
-  <nav><a href="https://cenablumenau.com.br/">música ↗</a><a href="https://cenablumenau.com.br/entrar.html">entrar na cena ↗</a></nav>
+  <nav><a href="https://cenablumenau.com.br/">música ↗</a></nav>
 </div></header>
 <main class="wrap">
   <section class="hero">
@@ -45,96 +45,7 @@
   <h2 id="titulo-favoritas" hidden><span class="n">★</span>Favoritas</h2>
   <div class="grid" id="grade-fav" hidden></div>
 
-  <h2><span class="n">01</span>Essenciais</h2>
-  <p class="sec-desc">As que abrem todo dia.</p>
-  <div class="grid" id="grade">
-    <a class="card" href="tools/json.html" data-tags="json formatador validador minify pretty diff" data-cat="dados">
-      <div class="card-top"><span class="k">JSON</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Formatador de JSON</h3>
-      <p>Formata, minifica e valida JSON, com a linha do erro e cópia em um clique.</p>
-      <p class="cmd"><b>$</b> json --pretty --validate</p>
-    </a>
-    <a class="card" href="tools/jwt.html" data-tags="jwt base64 token decoder decodificador expiração" data-cat="seguranca">
-      <div class="card-top"><span class="k">JWT · Base64</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Decodificador JWT e Base64</h3>
-      <p>Decodifica header e payload do JWT, mostra expiração, e codifica/decodifica Base64.</p>
-      <p class="cmd"><b>$</b> jwt decode --exp</p>
-    </a>
-    <a class="card" href="tools/gerador.html" data-tags="uuid senha password hash sha256 md5 gerador" data-cat="geradores">
-      <div class="card-top"><span class="k">UUID · Senha · Hash</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Gerador de UUID, senha e hash</h3>
-      <p>UUID v4, senha forte configurável, SHA-256 e MD5 — tudo local, sem rede.</p>
-      <p class="cmd"><b>$</b> uuidgen &amp;&amp; pwgen --strong</p>
-    </a>
-    <a class="card" href="tools/timestamp.html" data-tags="timestamp epoch data hora fuso horário date" data-cat="tempo">
-      <div class="card-top"><span class="k">Timestamp</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Conversor de timestamp</h3>
-      <p>Epoch ↔ data e hora, em America/Sao_Paulo e UTC, com o “agora” em um clique.</p>
-      <p class="cmd"><b>$</b> date -d @1733952000</p>
-    </a>
-    <a class="card" href="tools/sql.html" data-tags="sql postgres postgresql sql server formatador" data-cat="dados">
-      <div class="card-top"><span class="k">SQL</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Formatador de SQL</h3>
-      <p>Palavras-chave em maiúsculas, indentação e quebras para Postgres e SQL Server.</p>
-      <p class="cmd"><b>$</b> sqlfmt --dialect postgres</p>
-    </a>
-  </div>
-
-  <h2><span class="n">02</span>Fase 2 — novas</h2>
-  <p class="sec-desc">As 10 próximas, de maior retorno no dia a dia.</p>
-  <div class="grid" id="grade2">
-    <a class="card nova" href="tools/regex.html" data-tags="regex testador expressão regular pattern match grupos" data-cat="texto">
-      <div class="card-top"><span class="k">Regex</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Testador de Regex</h3>
-      <p>Live highlight, grupos de captura, flags e explicação do padrão em português.</p>
-      <p class="cmd"><b>$</b> regex test --live</p>
-    </a>
-    <a class="card nova" href="tools/diff.html" data-tags="diff comparador texto diff checker lado a lado" data-cat="texto">
-      <div class="card-top"><span class="k">Diff</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Comparador de texto</h3>
-      <p>Compara dois textos linha a linha: o que entrou, o que saiu, o que ficou.</p>
-      <p class="cmd"><b>$</b> diff a.txt b.txt</p>
-    </a>
-    <a class="card nova" href="tools/jsoncsv.html" data-tags="json csv conversor planilha tabela" data-cat="dados">
-      <div class="card-top"><span class="k">JSON · CSV</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>JSON ↔ CSV</h3>
-      <p>Payload de API vira planilha e planilha vira JSON — com download do arquivo.</p>
-      <p class="cmd"><b>$</b> json2csv payload.json</p>
-    </a>
-    <a class="card nova" href="tools/cron.html" data-tags="cron parser agendamento n8n actions quando roda" data-cat="tempo">
-      <div class="card-top"><span class="k">Cron</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Parser de Cron</h3>
-      <p>Explica em português quando a expressão roda e lista as próximas 5 execuções.</p>
-      <p class="cmd"><b>$</b> cron explain "0 9 * * *"</p>
-    </a>
-    <a class="card nova" href="tools/whatsapp.html" data-tags="whatsapp wa.me link mensagem telefone" data-cat="rede">
-      <div class="card-top"><span class="k">WhatsApp</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Gerador de link de WhatsApp</h3>
-      <p>Número com DDD + mensagem pronta = link wa.me para copiar e mandar.</p>
-      <p class="cmd"><b>$</b> wa.me/5547999999999</p>
-    </a>
-    <a class="card nova" href="tools/url.html" data-tags="url encode decode query string parâmetro" data-cat="rede">
-      <div class="card-top"><span class="k">URL</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>URL encode / decode</h3>
-      <p>Codifica, decodifica e quebra a query string em chave/valor.</p>
-      <p class="cmd"><b>$</b> urlencode "Use Somebody"</p>
-    </a>
-    <a class="card nova" href="tools/case.html" data-tags="case camelcase pascalcase snake kebab conversor" data-cat="texto">
-      <div class="card-top"><span class="k">Case</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Conversor de case</h3>
-      <p>camelCase, PascalCase, snake_case, kebab-case, UPPER_SNAKE e Title Case.</p>
-      <p class="cmd"><b>$</b> case --to snake</p>
-    </a>
-    <a class="card nova" href="tools/markdown.html" data-tags="markdown preview readme renderizar" data-cat="texto">
-      <div class="card-top"><span class="k">Markdown</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Markdown preview</h3>
-      <p>Escreve Markdown e vê renderizado ao vivo — títulos, listas, links e código.</p>
-      <p class="cmd"><b>$</b> md preview README.md</p>
-    </a>
-    <a class="card nova" href="tools/sqlinsert.html" data-tags="json sql insert banco dados postgres" data-cat="dados">
-      <div class="card-top"><span class="k">JSON · SQL</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>JSON → SQL INSERT</h3>
-      <p>Gera INSERTs a partir de um array JSON, com escape correto e NULL/boolean.</p>
-      <p class="cmd"><b>$</b> json2sql --table lancamentos</p>
-    </a>
-    <a class="card nova" href="tools/qrcode.html" data-tags="qr code gerador link flyer png" data-cat="geradores">
-      <div class="card-top"><span class="k">QR Code</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Gerador de QR Code</h3>
-      <p>QR Code de link ou texto, offline, e baixa em PNG para flyer ou tela.</p>
-      <p class="cmd"><b>$</b> qr "https://cenablumenau.com.br"</p>
-    </a>
-  </div>
-  <p class="sec-desc" id="sem-resultado" hidden>Nenhuma ferramenta bateu com essa busca.</p>
-
-  <h2><span class="n">03</span>Por que aqui?</h2>
-  <p class="sec-desc">Sem conta, sem upload, sem rastreamento, sem anúncio. O dado que você cola nunca sai do navegador — dá pra usar com token, payload e query de produção sem medo. Se uma ferramenta precisar de servidor um dia, ela ganha uma página própria com aviso claro.</p>
-
-  <h2><span class="n">04</span>Extras</h2>
+  <h2><span class="n">01</span>Em foco</h2>
   <p class="sec-desc">Ferramentas que adicionei além das 15 iniciais.</p>
   <div class="grid">
     <a class="card nova" href="mural.html" data-tags="mural recado secreto privado anônimo anonimo desenho cifrado senha link" data-cat="seguranca">
@@ -159,8 +70,100 @@
     </a>
   </div>
 
+  <button class="toggle-ferramentas" id="toggle-ferramentas" type="button">+Ferramentas</button>
+  <div id="painel-ferramentas" hidden>
+    <h2><span class="n">02</span>Essenciais</h2>
+    <p class="sec-desc">As que abrem todo dia.</p>
+    <div class="grid" id="grade">
+      <a class="card" href="tools/json.html" data-tags="json formatador validador minify pretty diff" data-cat="dados">
+        <div class="card-top"><span class="k">JSON</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Formatador de JSON</h3>
+        <p>Formata, minifica e valida JSON, com a linha do erro e cópia em um clique.</p>
+        <p class="cmd"><b>$</b> json --pretty --validate</p>
+      </a>
+      <a class="card" href="tools/jwt.html" data-tags="jwt base64 token decoder decodificador expiração" data-cat="seguranca">
+        <div class="card-top"><span class="k">JWT · Base64</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Decodificador JWT e Base64</h3>
+        <p>Decodifica header e payload do JWT, mostra expiração, e codifica/decodifica Base64.</p>
+        <p class="cmd"><b>$</b> jwt decode --exp</p>
+      </a>
+      <a class="card" href="tools/gerador.html" data-tags="uuid senha password hash sha256 md5 gerador" data-cat="geradores">
+        <div class="card-top"><span class="k">UUID · Senha · Hash</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Gerador de UUID, senha e hash</h3>
+        <p>UUID v4, senha forte configurável, SHA-256 e MD5 — tudo local, sem rede.</p>
+        <p class="cmd"><b>$</b> uuidgen &amp;&amp; pwgen --strong</p>
+      </a>
+      <a class="card" href="tools/timestamp.html" data-tags="timestamp epoch data hora fuso horário date" data-cat="tempo">
+        <div class="card-top"><span class="k">Timestamp</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Conversor de timestamp</h3>
+        <p>Epoch ↔ data e hora, em America/Sao_Paulo e UTC, com o “agora” em um clique.</p>
+        <p class="cmd"><b>$</b> date -d @1733952000</p>
+      </a>
+      <a class="card" href="tools/sql.html" data-tags="sql postgres postgresql sql server formatador" data-cat="dados">
+        <div class="card-top"><span class="k">SQL</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Formatador de SQL</h3>
+        <p>Palavras-chave em maiúsculas, indentação e quebras para Postgres e SQL Server.</p>
+        <p class="cmd"><b>$</b> sqlfmt --dialect postgres</p>
+      </a>
+    </div>
+
+    <h2><span class="n">03</span>Fase 2 — novas</h2>
+    <p class="sec-desc">As 10 próximas, de maior retorno no dia a dia.</p>
+    <div class="grid" id="grade2">
+      <a class="card nova" href="tools/regex.html" data-tags="regex testador expressão regular pattern match grupos" data-cat="texto">
+        <div class="card-top"><span class="k">Regex</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Testador de Regex</h3>
+        <p>Live highlight, grupos de captura, flags e explicação do padrão em português.</p>
+        <p class="cmd"><b>$</b> regex test --live</p>
+      </a>
+      <a class="card nova" href="tools/diff.html" data-tags="diff comparador texto diff checker lado a lado" data-cat="texto">
+        <div class="card-top"><span class="k">Diff</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Comparador de texto</h3>
+        <p>Compara dois textos linha a linha: o que entrou, o que saiu, o que ficou.</p>
+        <p class="cmd"><b>$</b> diff a.txt b.txt</p>
+      </a>
+      <a class="card nova" href="tools/jsoncsv.html" data-tags="json csv conversor planilha tabela" data-cat="dados">
+        <div class="card-top"><span class="k">JSON · CSV</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>JSON ↔ CSV</h3>
+        <p>Payload de API vira planilha e planilha vira JSON — com download do arquivo.</p>
+        <p class="cmd"><b>$</b> json2csv payload.json</p>
+      </a>
+      <a class="card nova" href="tools/cron.html" data-tags="cron parser agendamento n8n actions quando roda" data-cat="tempo">
+        <div class="card-top"><span class="k">Cron</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Parser de Cron</h3>
+        <p>Explica em português quando a expressão roda e lista as próximas 5 execuções.</p>
+        <p class="cmd"><b>$</b> cron explain "0 9 * * *"</p>
+      </a>
+      <a class="card nova" href="tools/whatsapp.html" data-tags="whatsapp wa.me link mensagem telefone" data-cat="rede">
+        <div class="card-top"><span class="k">WhatsApp</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Gerador de link de WhatsApp</h3>
+        <p>Número com DDD + mensagem pronta = link wa.me para copiar e mandar.</p>
+        <p class="cmd"><b>$</b> wa.me/5547999999999</p>
+      </a>
+      <a class="card nova" href="tools/url.html" data-tags="url encode decode query string parâmetro" data-cat="rede">
+        <div class="card-top"><span class="k">URL</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>URL encode / decode</h3>
+        <p>Codifica, decodifica e quebra a query string em chave/valor.</p>
+        <p class="cmd"><b>$</b> urlencode "Use Somebody"</p>
+      </a>
+      <a class="card nova" href="tools/case.html" data-tags="case camelcase pascalcase snake kebab conversor" data-cat="texto">
+        <div class="card-top"><span class="k">Case</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Conversor de case</h3>
+        <p>camelCase, PascalCase, snake_case, kebab-case, UPPER_SNAKE e Title Case.</p>
+        <p class="cmd"><b>$</b> case --to snake</p>
+      </a>
+      <a class="card nova" href="tools/markdown.html" data-tags="markdown preview readme renderizar" data-cat="texto">
+        <div class="card-top"><span class="k">Markdown</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Markdown preview</h3>
+        <p>Escreve Markdown e vê renderizado ao vivo — títulos, listas, links e código.</p>
+        <p class="cmd"><b>$</b> md preview README.md</p>
+      </a>
+      <a class="card nova" href="tools/sqlinsert.html" data-tags="json sql insert banco dados postgres" data-cat="dados">
+        <div class="card-top"><span class="k">JSON · SQL</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>JSON → SQL INSERT</h3>
+        <p>Gera INSERTs a partir de um array JSON, com escape correto e NULL/boolean.</p>
+        <p class="cmd"><b>$</b> json2sql --table lancamentos</p>
+      </a>
+      <a class="card nova" href="tools/qrcode.html" data-tags="qr code gerador link flyer png" data-cat="geradores">
+        <div class="card-top"><span class="k">QR Code</span><button class="fav" type="button" aria-label="Favoritar">☆</button></div><h3>Gerador de QR Code</h3>
+        <p>QR Code de link ou texto, offline, e baixa em PNG para flyer ou tela.</p>
+        <p class="cmd"><b>$</b> qr "https://cenablumenau.com.br"</p>
+      </a>
+    </div>
+  </div>
+  <p class="sec-desc" id="sem-resultado" hidden>Nenhuma ferramenta bateu com essa busca.</p>
+
+  <h2><span class="n">04</span>Por que aqui?</h2>
+  <p class="sec-desc">Sem conta, sem upload, sem rastreamento, sem anúncio. O dado que você cola nunca sai do navegador — dá pra usar com token, payload e query de produção sem medo. Se uma ferramenta precisar de servidor um dia, ela ganha uma página própria com aviso claro.</p>
+
   <footer>
-    Tecnologia — Cena Blumenau · <a href="https://cenablumenau.com.br/">cenablumenau.com.br</a><br>
+    Tecnologia — Cena Blumenau<br>
     <span class="mono">stack do dia: n8n · SQL Server · PostgreSQL · MongoDB · Python · JavaScript · RabbitMQ · WhatsApp API</span>
   </footer>
 </main>
@@ -174,7 +177,10 @@
       chips=document.querySelectorAll('#chips .chip'),
       favGrade=document.getElementById('grade-fav'),
       favTitulo=document.getElementById('titulo-favoritas'),
-      cat='';
+      painel=document.getElementById('painel-ferramentas'),
+      toggle=document.getElementById('toggle-ferramentas'),
+      cat='',
+      manualOpen=false;
   var favs={};
   try { favs=JSON.parse(localStorage.getItem('tec-favs')||'{}'); } catch(e) { favs={}; }
   function salvarFavs(){ try { localStorage.setItem('tec-favs', JSON.stringify(favs)); } catch(e) {} }
@@ -197,6 +203,14 @@
       b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); });
     });
   }
+  function atualizarToggle(){
+    toggle.textContent = painel.hidden ? '+Ferramentas' : '−Ferramentas';
+  }
+  toggle.addEventListener('click', function(){
+    painel.hidden = !painel.hidden;
+    manualOpen = !painel.hidden;
+    atualizarToggle();
+  });
   function filtrar(){
     var q=busca.value.trim().toLowerCase(), vis=0;
     cards.forEach(function(c){
@@ -207,6 +221,15 @@
     });
     vazio.hidden=vis>0;
     contador.textContent=vis+(vis===1?' ferramenta':' ferramentas');
+    // expande painel se houver resultado dentro dele; recolhe se busca limpa e não aberto manualmente
+    var algumNoPainel=false;
+    cards.forEach(function(c){ if (painel.contains(c) && c.style.display!=='none') algumNoPainel=true; });
+    if (q || (cat && cat!=='favoritas')) {
+      painel.hidden = !algumNoPainel;
+    } else {
+      painel.hidden = !manualOpen;
+    }
+    atualizarToggle();
     renderFavs();
   }
   busca.addEventListener('input', filtrar);
@@ -232,6 +255,7 @@
     clearTimeout(t._tm); t._tm=setTimeout(function(){ t.classList.remove('show'); }, 1600);
   }
   window.__tecToast=toast;
+  atualizarToggle();
   filtrar();
 })();
 </script>

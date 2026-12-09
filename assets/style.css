@@ -98,6 +98,9 @@ label span{color:var(--muted);font-weight:500}
 .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:13.5px}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;word-break:break-all}
+.toggle-ferramentas{display:flex;align-items:center;justify-content:space-between;width:100%;margin:24px 0 8px;font-family:var(--font-mono);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent-soft);border:2px solid var(--accent);color:var(--accent);border-radius:4px;padding:16px 20px;cursor:pointer;text-align:left;transition:all .15s var(--ease);box-shadow:0 0 0 1px rgba(0,230,118,.25)}
+.toggle-ferramentas:hover{background:var(--accent);color:#000;transform:translateY(-1px)}
+.toggle-ferramentas::after{content:"▾";font-size:18px;line-height:1}
 footer{color:var(--muted-2);font-size:13px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
 footer a{color:var(--accent-text)}
 .back{display:inline-block;margin:24px 0 0;color:var(--muted);text-decoration:none;font-weight:700;font-family:var(--font-mono);font-size:13px}
