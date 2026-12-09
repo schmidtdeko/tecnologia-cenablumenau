@@ -22,18 +22,17 @@
   </section>
 
   <div class="aviso" style="border-color:#ff8a8a">
-    <b>Acesso liberado por tempo limitado:</b> esta biblioteca está aberta sem senha agora. Em breve voltará a pedir senha.
+    <b>Esta área está desbloqueada por tempo limitado:</b> a biblioteca está aberta sem senha agora. Em breve voltará a pedir senha.
   </div>
 
   <div class="aviso">
-    <b>Como funciona:</b> os prompts ficam num arquivo cifrado no site e abrem sozinhos, sem senha, por tempo limitado. Para mudar os prompts, use “Montar biblioteca” e substitua o arquivo cifrado no repositório.
+    <b>Como funciona:</b> os prompts ficam num arquivo cifrado no site e abrem sozinhos, sem senha, por tempo limitado. Para mudar os prompts, edite o arquivo cifrado no repositório.
   </div>
 
   <h2><span class="n">→</span>Biblioteca aberta</h2>
   <p class="sec-desc">Os prompts carregam sozinhos. Nenhuma senha é pedida.</p>
   <p class="hint" id="status-arquivo"></p>
   <p class="hint" id="erro" hidden style="color:#ff8a8a"></p>
-  <button class="btn ghost btn-mini" id="btn-usar-atual" type="button" hidden>Usar na montagem</button>
 
   <div id="bloco-biblioteca" hidden>
     <div class="row">
@@ -47,32 +46,6 @@
     </div>
     <div id="lista-prompts" style="margin-top:12px"></div>
   </div>
-
-  <h2 style="margin-top:36px"><span class="n">→</span>Montar biblioteca</h2>
-  <p class="sec-desc">Edite a lista e gere o arquivo cifrado para publicar.</p>
-  <p class="hint">Durante o acesso liberado, a montagem usa a senha temporária do site. Não é preciso digitar senha.</p>
-
-  <label for="titulo">Título</label>
-  <input class="field" id="titulo" placeholder="Ex.: SQL — top 10 por grupo" autocomplete="off">
-
-  <label for="tags">Tags <span>(separadas por vírgula)</span></label>
-  <input class="field" id="tags" placeholder="sql, postgres" autocomplete="off">
-
-  <label for="prompt">Prompt</label>
-  <textarea class="field" id="prompt" placeholder="Escreva o prompt aqui…"></textarea>
-
-  <button class="btn" id="btn-add" type="button">Adicionar à lista</button>
-  <button class="btn ghost btn-mini" id="btn-limpar-editor" type="button">Limpar campos</button>
-
-  <div id="lista-editor" style="margin-top:12px"></div>
-
-  <div class="row" style="margin-top:16px">
-    <button class="btn" id="btn-gerar" type="button">Gerar arquivo cifrado</button>
-    <button class="btn ghost btn-mini" id="btn-copiar-token" type="button">Copiar token</button>
-  </div>
-  <textarea class="field" id="token-saida" readonly hidden style="margin-top:8px"></textarea>
-  <p class="hint" id="erro-admin" hidden style="color:#ff8a8a"></p>
-  <p class="hint">Depois de gerar, substitua <code>assets/prompts.enc</code> no repositório pelo arquivo baixado (ou cole o token no arquivo). Sem isso, a biblioteca hospedada não muda.</p>
 
   <p class="hint">Tudo local: os prompts não passam por servidor. Quem tem o arquivo cifrado e a senha lê.</p>
   <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
