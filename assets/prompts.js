@@ -5,7 +5,7 @@
   'use strict';
 
   function $(id) { return document.getElementById(id); }
-  if (!$('btn-gerar')) return;
+  if (!$('lista-prompts')) return;
 
   function toast(msg) {
     var t = $('toast'); if (!t) return;
