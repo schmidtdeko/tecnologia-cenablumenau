@@ -116,9 +116,11 @@
   /* ---------- interface ---------- */
   function iniciar() {
     var $ = function (id) { return document.getElementById(id); };
+    /* o mural.js também vai embutido no arquivo baixado; lá não existe esta interface */
+    if (!$('btn-criar')) return;
     var canvas = $('desenho'), ctx = canvas ? canvas.getContext('2d') : null;
     var corAtual = '#00e676', espessura = 3, desenhando = false, temTinta = false, ultimo = null;
-    var tokenAtual = '', linkAtual = '';
+    var tokenAtual = '', linkAtual = '', fonteMural = '';
 
     function mostrarErro(msg) {
       var el = $('erro-criar');
@@ -158,13 +160,20 @@
     function pontoPos(ev) {
       var r = canvas.getBoundingClientRect();
       return {
-        x: (ev.clientX - r.left) * canvas.width / r.width,
-        y: (ev.clientY - r.top) * canvas.height / r.height
+        x: (ev.clientX - r.left) * canvas.width / (r.width || canvas.width),
+        y: (ev.clientY - r.top) * canvas.height / (r.height || canvas.height)
       };
+    }
+    /* a área de desenho tem 900 px de largura interna mas aparece com ~360 px
+       no celular. O traço é medido em px de tela e convertido, senão fica fino. */
+    function tracoPx() {
+      var r = canvas.getBoundingClientRect();
+      var escala = r.width ? canvas.width / r.width : 1;
+      return Math.max(1, espessura * escala);
     }
     function pincel() {
       ctx.strokeStyle = corAtual; ctx.fillStyle = corAtual;
-      ctx.lineWidth = espessura; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.lineWidth = tracoPx(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     }
     function marcaTinta() {
       temTinta = true;
@@ -172,7 +181,7 @@
       if (aviso) aviso.hidden = true;
     }
     function ponto(p) {
-      pincel(); ctx.beginPath(); ctx.arc(p.x, p.y, espessura / 2, 0, Math.PI * 2); ctx.fill(); marcaTinta();
+      pincel(); ctx.beginPath(); ctx.arc(p.x, p.y, tracoPx() / 2, 0, Math.PI * 2); ctx.fill(); marcaTinta();
     }
     function traco(a, b) {
       pincel(); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); marcaTinta();
@@ -180,15 +189,18 @@
     if (canvas && ctx) {
       limparTela();
       canvas.addEventListener('pointerdown', function (ev) {
+        if (ev.isPrimary === false) return; /* ignora o segundo dedo e a palma */
         ev.preventDefault();
         try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
         desenhando = true; ultimo = pontoPos(ev); ponto(ultimo);
       });
       canvas.addEventListener('pointermove', function (ev) {
-        if (!desenhando) return;
+        if (!desenhando || ev.isPrimary === false) return;
         var p = pontoPos(ev); traco(ultimo, p); ultimo = p;
       });
-      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (evt) {
+      /* não usamos pointerleave: com o dedo preso na tela ele dispara ao
+         encostar na borda e corta o traço. O fim é soltar ou perder o dedo. */
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (evt) {
         canvas.addEventListener(evt, function () { desenhando = false; });
       });
       $('btn-limpar-desenho').addEventListener('click', limparTela);
@@ -213,7 +225,7 @@
       if (senha !== senha2) return mostrarErro('As duas senhas não são iguais.');
       botao.disabled = true; var rotulo = botao.textContent; botao.textContent = 'Cifrando…';
       try {
-        var desenho = temTinta ? canvas.toDataURL('image/webp', 0.6) : null;
+        var desenho = exportarDesenho();
         var token = await cifrarRecado({ text: texto, drawing: desenho, to: $('para').value }, senha);
         linkAtual = linkDoRecado(token);
         $('link-saida').value = linkAtual;
@@ -221,6 +233,8 @@
         var tamanho = linkAtual.length;
         $('tamanho-link').textContent = 'link com ' + tamanho.toLocaleString('pt-BR') + ' caracteres';
         $('aviso-tamanho').hidden = tamanho <= 60000;
+        $('qr-box').hidden = true;
+        $('baixar-aviso').hidden = true;
         $('senha').value = ''; $('senha2').value = '';
         $('saida').scrollIntoView({ block: 'nearest' });
       } catch (e) {
@@ -230,6 +244,25 @@
       }
     });
 
+    /* O Safari do iPhone não grava webp no canvas: cai no PNG, que é maior.
+       Nesse caso reduzimos a cópia para o link não ficar enorme. */
+    function exportarDesenho() {
+      if (!temTinta || !canvas) return null;
+      var webp = '';
+      try { webp = canvas.toDataURL('image/webp', 0.6); } catch (e) {}
+      if (/^data:image\/webp/.test(webp)) return webp;
+      var largura = Math.max(360, Math.round(canvas.width * 0.7));
+      var altura = Math.round(largura * canvas.height / canvas.width);
+      var copia = document.createElement('canvas');
+      copia.width = largura; copia.height = altura;
+      var c2 = copia.getContext('2d');
+      if (!c2) return canvas.toDataURL('image/png');
+      c2.fillStyle = '#000'; c2.fillRect(0, 0, largura, altura);
+      try { c2.imageSmoothingQuality = 'high'; } catch (e) {}
+      c2.drawImage(canvas, 0, 0, largura, altura);
+      return copia.toDataURL('image/png');
+    }
+
     $('btn-copiar-link').addEventListener('click', function () { if (linkAtual) copiar(linkAtual, this); });
     $('btn-abrir-link').addEventListener('click', function () {
       if (!linkAtual) return;
@@ -237,9 +270,128 @@
       usarToken(tokenDoLink(linkAtual));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+    /* QR do link, com a mesma biblioteca da ferramenta de QR do site */
+    $('btn-qr').addEventListener('click', function () {
+      var box = $('qr-box'), cv = $('qr-canvas'), aviso = $('qr-aviso');
+      if (!box.hidden) { box.hidden = true; return; }
+      box.hidden = false;
+      aviso.className = 'hint';
+      if (!linkAtual) return;
+      if (typeof qrcode === 'undefined') {
+        cv.style.display = 'none';
+        aviso.textContent = 'A biblioteca de QR não carregou. Use baixar o recado.';
+        return;
+      }
+      if (linkAtual.length > 1200) {
+        cv.style.display = 'none';
+        aviso.textContent = 'Este link tem ' + linkAtual.length.toLocaleString('pt-BR') + ' caracteres. O QR ficaria denso demais para a câmera. Use “Baixar recado”.';
+        return;
+      }
+      var qr;
+      try {
+        qr = qrcode(0, 'M');
+        qr.addData(linkAtual);
+        qr.make();
+      } catch (e) {
+        cv.style.display = 'none';
+        aviso.textContent = 'O QR não coube. Use “Baixar recado”.';
+        return;
+      }
+      var modulos = qr.getModuleCount(), margem = 4;
+      var escala = Math.max(3, Math.floor(640 / (modulos + margem * 2)));
+      var px = (modulos + margem * 2) * escala;
+      cv.width = px; cv.height = px; cv.style.display = 'block';
+      var cx2 = cv.getContext('2d');
+      cx2.fillStyle = '#fff'; cx2.fillRect(0, 0, px, px);
+      cx2.fillStyle = '#000';
+      for (var y = 0; y < modulos; y++) for (var x = 0; x < modulos; x++) {
+        if (qr.isDark(y, x)) cx2.fillRect((x + margem) * escala, (y + margem) * escala, escala, escala);
+      }
+      aviso.className = 'hint';
+      aviso.textContent = linkAtual.length > 700
+        ? 'QR denso (' + modulos + '×' + modulos + '). Leia com a câmera antes de enviar.'
+        : 'QR com ' + modulos + '×' + modulos + ' módulos.';
+    });
+
+    $('btn-baixar-qr').addEventListener('click', function () {
+      var cv = $('qr-canvas');
+      if (!cv || cv.style.display === 'none' || !cv.width) return;
+      var a = document.createElement('a');
+      a.href = cv.toDataURL('image/png');
+      a.download = 'recado-qr.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('QR baixado');
+    });
+
+    /* arquivo pronto: o recado inteiro (ainda cifrado) num .html que abre sem rede */
+    function montarArquivo(token, fonte) {
+      /* o próprio mural.js contém a palavra </script> em strings: sem escapar,
+         o navegador fecha a tag no meio do código e o arquivo não abre */
+      fonte = String(fonte || '').replace(/<\/(script)/gi, '<\\/$1');
+      return '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="UTF-8">\n' +
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+        '<meta name="robots" content="noindex">\n<title>Recado cifrado</title>\n<style>' +
+        'body{margin:0;padding:28px 18px;background:#0b0d0c;color:#e8e8e8;font:15px/1.55 system-ui,-apple-system,sans-serif}' +
+        'main{max-width:640px;margin:0 auto}h1{font-size:22px;margin:0 0 8px}' +
+        '.hint{color:#9aa39d;font-size:13px;margin:0 0 18px}label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9aa39d;margin:16px 0 6px}' +
+        'input{width:100%;box-sizing:border-box;padding:12px;background:#121614;color:#e8e8e8;border:1px solid #2a322e;border-radius:2px;font-size:16px}' +
+        'button{margin-top:12px;padding:12px 20px;background:#00e676;color:#000;border:0;border-radius:2px;font-weight:700;font-size:15px;cursor:pointer}' +
+        '#recado{margin-top:22px;border-top:2px solid #00e676;padding-top:16px}#recado[hidden]{display:none}' +
+        '#recado p{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace;font-size:14px}' +
+        '#recado img{max-width:100%;border:1px solid #2a322e;background:#000}' +
+        '.erro{color:#ff6b6b;font-size:14px}' +
+        '</style>\n</head>\n<body>\n<main>\n<h1>Recado cifrado</h1>\n' +
+        '<p class="hint">Este arquivo guarda o recado cifrado. Não precisa de internet e nada é enviado a servidor nenhum. Só abre com a senha combinada.</p>\n' +
+        '<label for="senha">Senha do recado</label>\n<input id="senha" type="password" autocomplete="off" placeholder="a senha do grupo">\n' +
+        '<button id="btn-abrir" type="button">Abrir recado</button>\n<p class="erro" id="erro" hidden></p>\n' +
+        '<div id="recado" hidden></div>\n</main>\n<script>' + fonte + '</script>\n<script>\n' +
+        'var TOKEN = ' + JSON.stringify(token) + ';\n' +
+        '(function () {\n' +
+        '  var $ = function (id) { return document.getElementById(id); };\n' +
+        '  function mostrar(n) {\n' +
+        '    var box = $("recado"); box.textContent = ""; box.hidden = false;\n' +
+        '    var meta = []; if (n.to) meta.push("para: " + n.to); if (n.ts) meta.push(new Date(n.ts).toLocaleString("pt-BR"));\n' +
+        '    if (meta.length) { var m = document.createElement("p"); m.textContent = meta.join(" · "); box.appendChild(m); }\n' +
+        '    if (n.text) { var p = document.createElement("p"); p.textContent = n.text; box.appendChild(p); }\n' +
+        '    if (n.drawing) { var img = document.createElement("img"); img.alt = "Desenho do recado"; img.src = n.drawing; box.appendChild(img); }\n' +
+        '  }\n' +
+        '  $("btn-abrir").addEventListener("click", async function () {\n' +
+        '    var b = this; $("erro").hidden = true;\n' +
+        '    if (!window.Mural) { $("erro").textContent = "O abre-recado não carregou neste arquivo."; $("erro").hidden = false; return; }\n' +
+        '    b.disabled = true; b.textContent = "Abrindo…";\n' +
+        '    try { mostrar(await window.Mural.abrirRecado(TOKEN, $("senha").value)); $("senha").value = ""; }\n' +
+        '    catch (e) { $("erro").textContent = String(e && e.message || e); $("erro").hidden = false; }\n' +
+        '    finally { b.disabled = false; b.textContent = "Abrir recado"; }\n' +
+        '  });\n' +
+        '})();\n' +
+        '</script>\n</body>\n</html>\n';
+    }
+
+    $('btn-baixar').addEventListener('click', function () {
+      var aviso = $('baixar-aviso');
+      if (!linkAtual) return;
+      if (!fonteMural) {
+        aviso.className = 'out erro'; aviso.hidden = false;
+        aviso.textContent = 'Não consegui montar o arquivo agora. Recarregue a página e tente de novo.';
+        return;
+      }
+      var html = montarArquivo(tokenDoLink(linkAtual), fonteMural);
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'recado-cifrado.html';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      aviso.className = 'hint'; aviso.hidden = false;
+      aviso.textContent = 'Arquivo baixado. Ele abre sem internet e pede a senha. Mande junto com a senha em caminhos separados.';
+      toast('Arquivo do recado baixado');
+    });
+
     $('btn-descartar').addEventListener('click', function () {
       $('saida').hidden = true;
       $('link-saida').value = '';
+      $('qr-box').hidden = true;
+      $('baixar-aviso').hidden = true;
       linkAtual = '';
       $('texto').value = '';
       limparTela();
@@ -376,5 +528,13 @@
     }
     pintarCofre();
     if (doHash) setTimeout(function () { $('abrir-senha').focus(); }, 50);
+
+    /* guarda o próprio código para embutir no arquivo baixado */
+    var meuSrc = document.querySelector('script[src$="mural.js"]');
+    if (meuSrc) {
+      fetch(meuSrc.src).then(function (r) { return r.ok ? r.text() : ''; }).then(function (txt) {
+        fonteMural = txt || '';
+      }).catch(function () { fonteMural = ''; });
+    }
   }
 })(typeof window !== 'undefined' ? window : globalThis);

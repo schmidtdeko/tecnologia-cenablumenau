@@ -67,10 +67,19 @@
     <p class="hint" id="tamanho-link"></p>
     <div class="row">
       <button class="btn" id="btn-copiar-link" type="button">Copiar link</button>
+      <button class="btn ghost" id="btn-qr" type="button">Mostrar QR</button>
+      <button class="btn ghost" id="btn-baixar" type="button">Baixar recado</button>
       <button class="btn ghost" id="btn-abrir-link" type="button">Abrir este link</button>
       <button class="btn ghost" id="btn-descartar" type="button">Descartar</button>
     </div>
-    <p class="out erro" id="aviso-tamanho" hidden>O link ficou longo. O WhatsApp e o QR Code podem cortar. Tire um pouco do desenho ou mande por e-mail.</p>
+    <p class="out erro" id="aviso-tamanho" hidden>O link ficou longo. O WhatsApp pode cortar. Use “Baixar recado” e mande o arquivo.</p>
+    <p class="hint" id="baixar-aviso" hidden></p>
+    <div id="qr-box" hidden>
+      <h4>QR do link</h4>
+      <div class="qr-wrap"><canvas id="qr-canvas" aria-label="QR Code do link do recado"></canvas></div>
+      <p class="hint" id="qr-aviso"></p>
+      <button class="btn ghost btn-mini" id="btn-baixar-qr" type="button">Baixar QR (PNG)</button>
+    </div>
   </div>
 
   <h2><span class="n">→</span>Recebi um link</h2>
@@ -113,6 +122,7 @@
   <footer>Tecnologia — Cena Blumenau · <a href="index.html">voltar ao hub</a></footer>
 </main>
 <div class="toast" id="toast" role="status">Copiado!</div>
+<script src="assets/qrcode.min.js"></script>
 <script src="assets/mural.js"></script>
 </body>
 </html>
