@@ -127,7 +127,7 @@
     senhaAtual = senha;
     if ($('bloco-senha')) $('bloco-senha').hidden = true;
     $('bloco-biblioteca').hidden = false;
-    $('btn-usar-atual').hidden = false;
+    if ($('btn-usar-atual')) $('btn-usar-atual').hidden = false;
     mostrarErro('', 'erro');
     renderLista();
     setTimeout(function () {
@@ -142,7 +142,7 @@
     $('lista-prompts').textContent = '';
     $('bloco-biblioteca').hidden = true;
     if ($('bloco-senha')) $('bloco-senha').hidden = false;
-    $('btn-usar-atual').hidden = true;
+    if ($('btn-usar-atual')) $('btn-usar-atual').hidden = true;
     if ($('senha')) $('senha').value = '';
   }
 
