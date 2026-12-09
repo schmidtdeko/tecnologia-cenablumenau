@@ -228,6 +228,7 @@
       mostrarCartao(card, box);
       acoes.hidden = false;
       $('senha-colado').value = '';
+      setTimeout(function () { window.scrollTo({ top: Math.max(0, box.offsetTop - 70), behavior: 'smooth' }); }, 50);
     } catch (e) {
       mostrarErro(String(e && e.message || e));
     } finally {
@@ -256,8 +257,14 @@
       box.hidden = false;
       mostrarCartao(card, box);
       $('acoes-recebido').hidden = false;
+      setTimeout(function () { window.scrollTo({ top: Math.max(0, box.offsetTop - 70), behavior: 'auto' }); }, 80);
     } catch (e) {}
   } else if (/^#r=/.test(hash)) {
     $('link-colado').value = location.href;
+    setTimeout(function () {
+      var campo = $('senha-colado');
+      window.scrollTo({ top: Math.max(0, $('link-colado').offsetTop - 70), behavior: 'auto' });
+      try { campo.focus(); } catch (e) {}
+    }, 80);
   }
 })();
