@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mural privado — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Recado cifrado no link: escreva, desenhe, mande a senha por outro caminho. Nada vai para servidor nenhum. Sem conta, sem nome, sem rastro.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/mural.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌘</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">mural privado</span>
+    <h1>Recado <span>secreto</span></h1>
+    <p class="lead">Ou o quadro secreto do grupo. Escreva ou desenhe, proteja com uma senha e mande o link. O recado não passa por servidor nenhum.</p>
+  </section>
+
+  <p class="aviso"><b>Como a privacidade funciona:</b> o recado é cifrado no seu navegador. O texto inteiro viaja no link, depois do sinal <code>#</code>. O navegador não envia essa parte ao servidor. Ninguém — nem o GitHub, nem o provedor — vê o recado ou quem escreveu. Só abre quem tem o link e a senha. A senha não fica guardada em lugar nenhum.</p>
+
+  <label for="texto">Recado <span>(fica só dentro da cifra)</span></label>
+  <textarea class="field" id="texto" maxlength="20000" placeholder="deixa o recado… pode escrever sem assinar"></textarea>
+
+  <div class="row">
+    <div class="col">
+      <label for="para">Para quem <span>(opcional, também vai cifrado)</span></label>
+      <input class="field" id="para" type="text" maxlength="80" autocomplete="off" placeholder="ex.: Deko">
+    </div>
+  </div>
+
+  <label>Desenho <span>(opcional — o desenho também vai cifrado)</span></label>
+  <div class="canvas-wrap"><canvas id="desenho" width="900" height="520" aria-label="Área de desenho do recado"></canvas></div>
+  <div class="canvas-bar">
+    <button class="chip ativo" type="button" data-cor="#00e676">verde</button>
+    <button class="chip" type="button" data-cor="#e8e8e8">branco</button>
+    <label class="mono" for="espessura" style="margin:0">traço</label>
+    <input id="espessura" type="range" min="1" max="14" value="3" aria-label="Espessura do traço">
+    <button class="btn ghost btn-mini" id="btn-limpar-desenho" type="button">Limpar desenho</button>
+    <span class="hint" id="aviso-desenho">A área está vazia.</span>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <label for="senha">Senha do recado <span>(12 caracteres ou mais)</span></label>
+      <input class="field" id="senha" type="password" autocomplete="new-password" maxlength="200" placeholder="a chave que só o grupo conhece">
+    </div>
+    <div class="col">
+      <label for="senha2">Repita a senha</label>
+      <input class="field" id="senha2" type="password" autocomplete="new-password" maxlength="200">
+    </div>
+  </div>
+  <p class="hint">Mande a senha por outro caminho, nunca junto com o link. A mesma senha abre qualquer recado do grupo.</p>
+  <button class="btn" id="btn-criar" type="button">Criar recado cifrado</button>
+  <p class="out erro" id="erro-criar" hidden></p>
+
+  <div class="out" id="saida" hidden>
+    <h4>Seu link</h4>
+    <textarea class="field" id="link-saida" readonly rows="4" spellcheck="false"></textarea>
+    <p class="hint" id="tamanho-link"></p>
+    <div class="row">
+      <button class="btn" id="btn-copiar-link" type="button">Copiar link</button>
+      <button class="btn ghost" id="btn-abrir-link" type="button">Abrir este link</button>
+      <button class="btn ghost" id="btn-descartar" type="button">Descartar</button>
+    </div>
+    <p class="out erro" id="aviso-tamanho" hidden>O link ficou longo. O WhatsApp e o QR Code podem cortar. Tire um pouco do desenho ou mande por e-mail.</p>
+  </div>
+
+  <h2><span class="n">→</span>Recebi um link</h2>
+  <p class="sec-desc">Cole o link, ou abra direto o link que chegou.</p>
+  <div class="row">
+    <div class="col">
+      <label for="link-colado">Link do recado</label>
+      <input class="field" id="link-colado" type="text" autocomplete="off" spellcheck="false" placeholder="https://tecnologia.cenablumenau.com.br/mural.html#r=...">
+    </div>
+    <div class="col" style="align-self:flex-end">
+      <button class="btn ghost" id="btn-colado" type="button">Abrir este link</button>
+    </div>
+  </div>
+  <p class="out erro" id="erro-colado" hidden>Cole um link de recado válido.</p>
+
+  <div class="out" id="painel-abrir" hidden>
+    <h4>Recado protegido</h4>
+    <label for="abrir-senha">Senha do recado</label>
+    <input class="field" id="abrir-senha" type="password" autocomplete="off" maxlength="200" placeholder="a senha que o grupo combinou">
+    <button class="btn" id="btn-abrir" type="button">Abrir recado</button>
+    <p class="out erro" id="erro-abrir" hidden></p>
+  </div>
+
+  <div class="recado" id="recado" hidden></div>
+
+  <h2><span class="n">★</span>Cofre deste aparelho</h2>
+  <p class="sec-desc">Guarda só os links cifrados neste navegador. O texto não é guardado. Se limpar os dados do navegador, o cofre some.</p>
+  <div id="cofre"></div>
+  <p class="hint" id="cofre-vazio">Nada guardado ainda.</p>
+
+  <h2><span class="n">!</span>O que esta página não faz</h2>
+  <ul class="limites">
+    <li>Não mostra o endereço IP de quem abriu. O site é estático e não tem banco de dados.</li>
+    <li>Não guarda nome, e-mail, conta ou assinatura. Não há login.</li>
+    <li>Não impede que alguém tire uma foto da tela. Isso nenhum site impede.</li>
+    <li>Não esconde o horário do computador de quem lê. Se o grupo precisa disso, abra o link num horário comum e não comente.</li>
+    <li>Link e senha juntos dão acesso. Quem tiver os dois lê o recado.</li>
+  </ul>
+
+  <footer>Tecnologia — Cena Blumenau · <a href="index.html">voltar ao hub</a></footer>
+</main>
+<div class="toast" id="toast" role="status">Copiado!</div>
+<script src="assets/mural.js"></script>
+</body>
+</html>

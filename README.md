@@ -26,6 +26,13 @@ nada é enviado para nenhum servidor.
 
 A home (`index.html`) tem busca com atalho `/`, chips de categoria, favoritos salvos em localStorage e contador de resultados.
 
+## Mural privado (`mural.html`)
+
+Recado cifrado no link, sem conta e sem servidor. O texto e o desenho são
+cifrados no navegador (AES-GCM 256 + PBKDF2-SHA-256) e viajam no fragmento do
+link, que o navegador não envia ao servidor. Ninguém vê o recado nem liga o
+recado a quem escreveu. As decisões e os limites estão em `MURAL.md`.
+
 ## Testar localmente
 
 ```bash
@@ -47,24 +54,14 @@ node /tmp/teste-hub-fase2.js   # harness de testes da Fase 2
 
 ## Publicar no GitHub Pages (subdomínio)
 
-Ainda **não está no ar** — estes são os passos, sem inventar que já foi feito:
+No ar em `https://tecnologia.cenablumenau.com.br/`, servido pelo GitHub Pages a
+partir da branch `main` (root) do repositório
+`schmidtdeko/tecnologia-cenablumenau`.
 
-1. Criar um repositório novo no GitHub (ex.: `schmidtdeko/tecnologia-cenablumenau`)
-   e subir o conteúdo desta pasta na branch `main`.
-2. Em Settings → Pages, ativar o GitHub Pages a partir da branch `main` (root).
-3. Criar o arquivo `CNAME` na raiz do repo com exatamente:
-   ```
-   tecnologia.cenablumenau.com.br
-   ```
-4. No Registro.br, no DNS de `cenablumenau.com.br`, adicionar:
-   ```
-   CNAME  tecnologia  →  schmidtdeko.github.io
-   ```
-   (o domínio principal já usa os 4 registros A do GitHub Pages; o
-   subdomínio usa só esse CNAME.)
-5. Aguardar a propagação do DNS e ativar o HTTPS em Settings → Pages
-   (o GitHub emite o certificado sozinho, grátis).
-6. Conferir `https://tecnologia.cenablumenau.com.br/` e cada ferramenta.
+- Domínio: arquivo `CNAME` na raiz com `tecnologia.cenablumenau.com.br`.
+- DNS: no Registro.br, `CNAME  tecnologia  →  schmidtdeko.github.io`.
+- Para publicar uma mudança: commit e push na `main`; o Pages reconstrói sozinho.
+- Conferir `https://tecnologia.cenablumenau.com.br/`, `/mural.html` e cada ferramenta.
 
 ## Segurança / privacidade
 
