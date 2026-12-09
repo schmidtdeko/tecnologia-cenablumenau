@@ -49,17 +49,20 @@ recuperável. Ela não aparece no link.
 - **Captura de tela.** Nenhum site impede fotografia da tela.
 - **Anonimato contra o próprio grupo.** Se só duas pessoas têm a senha, um
   recado ofensivo tem dois suspeitos. Nenhuma cifra resolve isso.
-- **Tamanho do desenho.** Desenho grande alonga o link. Acima de 1.200
-  caracteres a página não gera QR (ficaria ilegível para a câmera). Acima de
-  60.000, o WhatsApp pode cortar o link.
+- **Tamanho do desenho.** O desenho vai no link como lista de traços, não como
+  imagem: um PNG de 900 px passaria de 20.000 caracteres. Ainda assim, um
+  desenho cheio de traço pode passar de 1.500 caracteres. Nesse caso o desenho
+  sai do link e fica só no arquivo baixado. O link fica com o texto.
 
 ## Três jeitos de mandar o recado
 
-- **Link.** Curto o bastante, copie e mande. A senha vai por outro caminho.
-- **QR.** Até 1.200 caracteres. Serve para mostrar na tela, sem digitar nada.
+- **Link.** Por volta de 300 caracteres, até ~1.500 com desenho leve. Cabe no
+  WhatsApp. A senha vai por outro caminho.
+- **QR.** Gerado do link, com nível de correção L acima de 400 caracteres.
+  Abre o bloco e rola até ele. Serve para mostrar na tela, sem digitar nada.
 - **Arquivo.** O botão “Baixar recado” grava um `.html` com o recado ainda
-  cifrado. Abre sem internet, pede a senha e não passa por servidor nenhum.
-  É o caminho para recado com desenho, que gera link longo.
+  cifrado, inclusive o desenho grande que não coube no link. Abre sem internet,
+  pede a senha e não passa por servidor nenhum.
 
 ## Por que não um mural com banco de dados agora
 

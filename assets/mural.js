@@ -24,6 +24,100 @@
     return arr;
   }
 
+  /* números inteiros em bytes, para o desenho ocupar pouco espaço no link */
+  function varint(saida, n) {
+    n = n >>> 0;
+    do {
+      var b = n & 127;
+      n >>>= 7;
+      if (n) b |= 128;
+      saida.push(b);
+    } while (n);
+  }
+  function lerVarint(bytes, pos) {
+    var n = 0, mult = 1, b;
+    do {
+      if (pos >= bytes.length) return { v: 0, pos: pos };
+      b = bytes[pos++];
+      n += (b & 127) * mult;
+      mult *= 128;
+    } while (b & 128);
+    return { v: n, pos: pos };
+  }
+  function zigzag(n) { return n < 0 ? (-n * 2 - 1) : n * 2; }
+  function deZigzag(n) { return (n % 2) ? -(n + 1) / 2 : n / 2; }
+  function corRgb(cor) {
+    var h = String(cor || '').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (!/^[0-9a-f]{6}$/i.test(h)) return [0, 230, 118];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
+  /* desenho em traços: {w, h, t: [{c, w, p: [x, y, x, y…]}]} → "v2.<base64url>" */
+  function empacotarDesenho(desenho) {
+    var bytes = [2, desenho.w >> 8, desenho.w & 255, desenho.h >> 8, desenho.h & 255];
+    desenho.t.forEach(function (s) {
+      var rgb = corRgb(s.c);
+      bytes.push(rgb[0], rgb[1], rgb[2], Math.max(1, Math.min(255, Math.round(s.w) || 1)));
+      var n = s.p.length / 2;
+      varint(bytes, n);
+      var px = Math.round(s.p[0]), py = Math.round(s.p[1]);
+      varint(bytes, px); varint(bytes, py);
+      for (var i = 1; i < n; i++) {
+        var x = Math.round(s.p[i * 2]), y = Math.round(s.p[i * 2 + 1]);
+        varint(bytes, zigzag(x - px)); varint(bytes, zigzag(y - py));
+        px = x; py = y;
+      }
+    });
+    return 'v2.' + b64u(new Uint8Array(bytes));
+  }
+
+  function lerDesenho(dados) {
+    if (!dados) return null;
+    var s = String(dados);
+    if (/^data:image\//.test(s)) return { tipo: 'img', src: s };
+    if (s.indexOf('v2.') !== 0) return null;
+    var b = deB64u(s.slice(3));
+    if (b.length < 6 || b[0] !== 2) return null;
+    var w = (b[1] << 8) | b[2], h = (b[3] << 8) | b[4], pos = 5, tracos = [];
+    while (pos + 4 <= b.length) {
+      var r = b[pos++], g = b[pos++], az = b[pos++], lw = b[pos++];
+      var n = lerVarint(b, pos); pos = n.pos;
+      if (!n.v) break;
+      var cx = lerVarint(b, pos); pos = cx.pos;
+      var cy = lerVarint(b, pos); pos = cy.pos;
+      var pts = [cx.v, cy.v];
+      for (var i = 1; i < n.v; i++) {
+        var dx = lerVarint(b, pos); pos = dx.pos;
+        var dy = lerVarint(b, pos); pos = dy.pos;
+        cx.v += deZigzag(dx.v); cy.v += deZigzag(dy.v);
+        pts.push(cx.v, cy.v);
+      }
+      tracos.push({ c: 'rgb(' + r + ',' + g + ',' + az + ')', w: lw, p: pts });
+    }
+    return { tipo: 'v2', w: w, h: h, t: tracos };
+  }
+
+  function desenharDesenho(canvas, desenho) {
+    if (!canvas || !desenho || desenho.tipo !== 'v2') return;
+    canvas.width = desenho.w; canvas.height = desenho.h;
+    var c = canvas.getContext('2d');
+    if (!c) return;
+    c.fillStyle = '#000'; c.fillRect(0, 0, canvas.width, canvas.height);
+    desenho.t.forEach(function (s) {
+      c.strokeStyle = s.c; c.fillStyle = s.c;
+      c.lineWidth = s.w; c.lineCap = 'round'; c.lineJoin = 'round';
+      var p = s.p, n = p.length / 2;
+      if (n === 1) {
+        c.beginPath(); c.arc(p[0], p[1], s.w / 2, 0, Math.PI * 2); c.fill();
+        return;
+      }
+      c.beginPath(); c.moveTo(p[0], p[1]);
+      for (var i = 1; i < n; i++) c.lineTo(p[i * 2], p[i * 2 + 1]);
+      c.stroke();
+    });
+  }
+
   async function comprimir(bytes) {
     if (typeof CompressionStream === 'undefined') return null;
     try {
@@ -106,10 +200,10 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { cifrarRecado: cifrarRecado, abrirRecado: abrirRecado, linkDoRecado: linkDoRecado, tokenDoLink: tokenDoLink, b64u: b64u, deB64u: deB64u };
+    module.exports = { cifrarRecado: cifrarRecado, abrirRecado: abrirRecado, linkDoRecado: linkDoRecado, tokenDoLink: tokenDoLink, b64u: b64u, deB64u: deB64u, empacotarDesenho: empacotarDesenho, lerDesenho: lerDesenho, desenharDesenho: desenharDesenho };
   }
   if (typeof window !== 'undefined') {
-    window.Mural = { cifrarRecado: cifrarRecado, abrirRecado: abrirRecado, linkDoRecado: linkDoRecado, tokenDoLink: tokenDoLink };
+    window.Mural = { cifrarRecado: cifrarRecado, abrirRecado: abrirRecado, linkDoRecado: linkDoRecado, tokenDoLink: tokenDoLink, lerDesenho: lerDesenho, desenharDesenho: desenharDesenho };
     if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', iniciar);
   }
 
@@ -120,7 +214,8 @@
     if (!$('btn-criar')) return;
     var canvas = $('desenho'), ctx = canvas ? canvas.getContext('2d') : null;
     var corAtual = '#00e676', espessura = 3, desenhando = false, temTinta = false, ultimo = null;
-    var tokenAtual = '', linkAtual = '', fonteMural = '';
+    var tracos = [], atual = null, totalPontos = 0;
+    var tokenAtual = '', linkAtual = '', fonteMural = '', tokenArquivo = '';
 
     function mostrarErro(msg) {
       var el = $('erro-criar');
@@ -153,7 +248,7 @@
       if (!ctx) return;
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      temTinta = false;
+      temTinta = false; tracos = []; atual = null; totalPontos = 0;
       var aviso = $('aviso-desenho');
       if (aviso) aviso.hidden = false;
     }
@@ -192,11 +287,20 @@
         if (ev.isPrimary === false) return; /* ignora o segundo dedo e a palma */
         ev.preventDefault();
         try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
-        desenhando = true; ultimo = pontoPos(ev); ponto(ultimo);
+        desenhando = true; ultimo = pontoPos(ev);
+        /* guarda o traço para o link: pontos em vez da imagem, senão o link fica enorme */
+        atual = { c: corAtual, w: Math.round(tracoPx()), p: [ultimo.x, ultimo.y] };
+        if (tracos.length < 4000) { tracos.push(atual); totalPontos += 1; } else { atual = null; }
+        ponto(ultimo);
       });
       canvas.addEventListener('pointermove', function (ev) {
         if (!desenhando || ev.isPrimary === false) return;
-        var p = pontoPos(ev); traco(ultimo, p); ultimo = p;
+        var p = pontoPos(ev);
+        if (atual && totalPontos < 20000) {
+          var dx = p.x - ultimo.x, dy = p.y - ultimo.y;
+          if (dx * dx + dy * dy >= 9) { atual.p.push(p.x, p.y); totalPontos += 1; }
+        }
+        traco(ultimo, p); ultimo = p;
       });
       /* não usamos pointerleave: com o dedo preso na tela ele dispara ao
          encostar na borda e corta o traço. O fim é soltar ou perder o dedo. */
@@ -227,12 +331,24 @@
       try {
         var desenho = exportarDesenho();
         var token = await cifrarRecado({ text: texto, drawing: desenho, to: $('para').value }, senha);
+        tokenArquivo = '';
+        var cortou = false;
+        /* link curto é o ponto: se o desenho empurrar o link demais, ele sai do
+           link e vive só no arquivo baixado */
+        if (desenho && token.length > 1500) {
+          tokenArquivo = token;
+          token = await cifrarRecado({ text: texto, drawing: null, to: $('para').value }, senha);
+          cortou = true;
+        }
         linkAtual = linkDoRecado(token);
         $('link-saida').value = linkAtual;
         $('saida').hidden = false;
         var tamanho = linkAtual.length;
-        $('tamanho-link').textContent = 'link com ' + tamanho.toLocaleString('pt-BR') + ' caracteres';
-        $('aviso-tamanho').hidden = tamanho <= 60000;
+        $('tamanho-link').textContent = 'link com ' + tamanho.toLocaleString('pt-BR') + ' caracteres · cabe no WhatsApp';
+        $('aviso-tamanho').hidden = !cortou;
+        $('aviso-tamanho').textContent = cortou
+          ? 'O desenho não coube num link curto. Ele vai no arquivo: clique em “Baixar recado” e mande o arquivo.'
+          : '';
         $('qr-box').hidden = true;
         $('baixar-aviso').hidden = true;
         $('senha').value = ''; $('senha2').value = '';
@@ -244,23 +360,11 @@
       }
     });
 
-    /* O Safari do iPhone não grava webp no canvas: cai no PNG, que é maior.
-       Nesse caso reduzimos a cópia para o link não ficar enorme. */
+    /* o desenho vai como lista de traços, não como imagem: um PNG de 900 px
+       passa de 20.000 caracteres e não cabe num link. Isto cabe em centenas. */
     function exportarDesenho() {
-      if (!temTinta || !canvas) return null;
-      var webp = '';
-      try { webp = canvas.toDataURL('image/webp', 0.6); } catch (e) {}
-      if (/^data:image\/webp/.test(webp)) return webp;
-      var largura = Math.max(360, Math.round(canvas.width * 0.7));
-      var altura = Math.round(largura * canvas.height / canvas.width);
-      var copia = document.createElement('canvas');
-      copia.width = largura; copia.height = altura;
-      var c2 = copia.getContext('2d');
-      if (!c2) return canvas.toDataURL('image/png');
-      c2.fillStyle = '#000'; c2.fillRect(0, 0, largura, altura);
-      try { c2.imageSmoothingQuality = 'high'; } catch (e) {}
-      c2.drawImage(canvas, 0, 0, largura, altura);
-      return copia.toDataURL('image/png');
+      if (!temTinta || !canvas || !tracos.length) return null;
+      return empacotarDesenho({ w: canvas.width, h: canvas.height, t: tracos });
     }
 
     $('btn-copiar-link').addEventListener('click', function () { if (linkAtual) copiar(linkAtual, this); });
@@ -276,20 +380,24 @@
       if (!box.hidden) { box.hidden = true; return; }
       box.hidden = false;
       aviso.className = 'hint';
-      if (!linkAtual) return;
-      if (typeof qrcode === 'undefined') {
+      if (!linkAtual) {
         cv.style.display = 'none';
-        aviso.textContent = 'A biblioteca de QR não carregou. Use baixar o recado.';
+        aviso.textContent = 'Crie o recado primeiro. O QR é feito a partir do link.';
         return;
       }
-      if (linkAtual.length > 1200) {
+      if (typeof qrcode === 'undefined') {
+        cv.style.display = 'none';
+        aviso.textContent = 'A biblioteca de QR não carregou. Recarregue a página e tente de novo.';
+        return;
+      }
+      if (linkAtual.length > 2800) {
         cv.style.display = 'none';
         aviso.textContent = 'Este link tem ' + linkAtual.length.toLocaleString('pt-BR') + ' caracteres. O QR ficaria denso demais para a câmera. Use “Baixar recado”.';
         return;
       }
       var qr;
       try {
-        qr = qrcode(0, 'M');
+        qr = qrcode(0, linkAtual.length > 400 ? 'L' : 'M');
         qr.addData(linkAtual);
         qr.make();
       } catch (e) {
@@ -298,7 +406,7 @@
         return;
       }
       var modulos = qr.getModuleCount(), margem = 4;
-      var escala = Math.max(3, Math.floor(640 / (modulos + margem * 2)));
+      var escala = Math.max(3, Math.floor(1000 / (modulos + margem * 2)));
       var px = (modulos + margem * 2) * escala;
       cv.width = px; cv.height = px; cv.style.display = 'block';
       var cx2 = cv.getContext('2d');
@@ -311,6 +419,8 @@
       aviso.textContent = linkAtual.length > 700
         ? 'QR denso (' + modulos + '×' + modulos + '). Leia com a câmera antes de enviar.'
         : 'QR com ' + modulos + '×' + modulos + ' módulos.';
+      /* o bloco abre abaixo do botão; sem rolar, no celular parece que nada apareceu */
+      try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { box.scrollIntoView(); }
     });
 
     $('btn-baixar-qr').addEventListener('click', function () {
@@ -338,7 +448,7 @@
         'button{margin-top:12px;padding:12px 20px;background:#00e676;color:#000;border:0;border-radius:2px;font-weight:700;font-size:15px;cursor:pointer}' +
         '#recado{margin-top:22px;border-top:2px solid #00e676;padding-top:16px}#recado[hidden]{display:none}' +
         '#recado p{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace;font-size:14px}' +
-        '#recado img{max-width:100%;border:1px solid #2a322e;background:#000}' +
+        '#recado img,#recado canvas{max-width:100%;height:auto;border:1px solid #2a322e;background:#000}' +
         '.erro{color:#ff6b6b;font-size:14px}' +
         '</style>\n</head>\n<body>\n<main>\n<h1>Recado cifrado</h1>\n' +
         '<p class="hint">Este arquivo guarda o recado cifrado. Não precisa de internet e nada é enviado a servidor nenhum. Só abre com a senha combinada.</p>\n' +
@@ -353,7 +463,9 @@
         '    var meta = []; if (n.to) meta.push("para: " + n.to); if (n.ts) meta.push(new Date(n.ts).toLocaleString("pt-BR"));\n' +
         '    if (meta.length) { var m = document.createElement("p"); m.textContent = meta.join(" · "); box.appendChild(m); }\n' +
         '    if (n.text) { var p = document.createElement("p"); p.textContent = n.text; box.appendChild(p); }\n' +
-        '    if (n.drawing) { var img = document.createElement("img"); img.alt = "Desenho do recado"; img.src = n.drawing; box.appendChild(img); }\n' +
+        '    if (n.drawing && window.Mural) { var d = window.Mural.lerDesenho(n.drawing);\n' +
+        '      if (d && d.tipo === "img") { var img = document.createElement("img"); img.alt = "Desenho do recado"; img.src = d.src; box.appendChild(img); }\n' +
+        '      else if (d) { var cv = document.createElement("canvas"); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Desenho do recado"); window.Mural.desenharDesenho(cv, d); box.appendChild(cv); } }\n' +
         '  }\n' +
         '  $("btn-abrir").addEventListener("click", async function () {\n' +
         '    var b = this; $("erro").hidden = true;\n' +
@@ -369,13 +481,13 @@
 
     $('btn-baixar').addEventListener('click', function () {
       var aviso = $('baixar-aviso');
-      if (!linkAtual) return;
+      if (!linkAtual && !tokenArquivo) return;
       if (!fonteMural) {
         aviso.className = 'out erro'; aviso.hidden = false;
         aviso.textContent = 'Não consegui montar o arquivo agora. Recarregue a página e tente de novo.';
         return;
       }
-      var html = montarArquivo(tokenDoLink(linkAtual), fonteMural);
+      var html = montarArquivo(tokenArquivo || tokenDoLink(linkAtual), fonteMural);
       var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
@@ -392,7 +504,7 @@
       $('link-saida').value = '';
       $('qr-box').hidden = true;
       $('baixar-aviso').hidden = true;
-      linkAtual = '';
+      linkAtual = ''; tokenArquivo = '';
       $('texto').value = '';
       limparTela();
     });
@@ -454,11 +566,19 @@
         p.textContent = nota.text;
         box.appendChild(p);
       }
-      if (nota.drawing && /^data:image\//.test(nota.drawing)) {
+      var desenho = lerDesenho(nota.drawing);
+      if (desenho && desenho.tipo === 'img') {
         var img = document.createElement('img');
         img.alt = 'Desenho do recado';
-        img.src = nota.drawing;
+        img.src = desenho.src;
         box.appendChild(img);
+      } else if (desenho) {
+        var tela = document.createElement('canvas');
+        tela.className = 'recado-desenho';
+        tela.setAttribute('role', 'img');
+        tela.setAttribute('aria-label', 'Desenho do recado');
+        desenharDesenho(tela, desenho);
+        box.appendChild(tela);
       }
       var acoes = document.createElement('div');
       acoes.className = 'row';
