@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de prompts — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Biblioteca de prompts pessoais, cifrada com senha. Sem servidor.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/prompts.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">Prompts</span>
+    <h1>Biblioteca <span>de prompts</span></h1>
+    <p class="lead">Prompts pessoais, cifrados com senha. Sem servidor, sem conta. Só quem tem a senha lê.</p>
+  </section>
+
+  <div class="aviso">
+    <b>Como funciona:</b> os prompts ficam cifrados em um arquivo no site. Você digita a senha e a biblioteca abre no navegador. Para mudar os prompts, use “Montar biblioteca” e substitua o arquivo cifrado no repositório.
+  </div>
+
+  <h2><span class="n">→</span>Abrir biblioteca</h2>
+  <p class="sec-desc">Digite a senha para destravar os prompts.</p>
+  <div id="bloco-senha">
+    <label for="senha">Senha</label>
+    <input class="field" id="senha" type="password" autocomplete="off" placeholder="senha da biblioteca">
+    <button class="btn" id="btn-abrir" type="button">Abrir biblioteca</button>
+    <button class="btn ghost btn-mini" id="btn-usar-atual" type="button" hidden>Usar na montagem</button>
+    <p class="hint" id="status-arquivo"></p>
+    <p class="hint" id="erro" hidden style="color:#ff8a8a"></p>
+  </div>
+
+  <div id="bloco-biblioteca" hidden>
+    <div class="row">
+      <div class="col">
+        <label for="busca">Buscar</label>
+        <input class="field" id="busca" placeholder="palavra do prompt" autocomplete="off">
+      </div>
+      <div class="col" style="align-self:end">
+        <button class="btn ghost btn-mini" id="btn-travar" type="button">Travar</button>
+      </div>
+    </div>
+    <div id="lista-prompts" style="margin-top:12px"></div>
+  </div>
+
+  <h2 style="margin-top:36px"><span class="n">→</span>Montar biblioteca</h2>
+  <p class="sec-desc">Edite a lista e gere o arquivo cifrado para publicar.</p>
+  <label for="senha-admin">Senha da biblioteca</label>
+  <input class="field" id="senha-admin" type="password" autocomplete="off" placeholder="senha para cifrar">
+
+  <label for="titulo">Título</label>
+  <input class="field" id="titulo" placeholder="Ex.: SQL — top 10 por grupo" autocomplete="off">
+
+  <label for="tags">Tags <span>(separadas por vírgula)</span></label>
+  <input class="field" id="tags" placeholder="sql, postgres" autocomplete="off">
+
+  <label for="prompt">Prompt</label>
+  <textarea class="field" id="prompt" placeholder="Escreva o prompt aqui…"></textarea>
+
+  <button class="btn" id="btn-add" type="button">Adicionar à lista</button>
+  <button class="btn ghost btn-mini" id="btn-limpar-editor" type="button">Limpar campos</button>
+
+  <div id="lista-editor" style="margin-top:12px"></div>
+
+  <div class="row" style="margin-top:16px">
+    <button class="btn" id="btn-gerar" type="button">Gerar arquivo cifrado</button>
+    <button class="btn ghost btn-mini" id="btn-copiar-token" type="button">Copiar token</button>
+  </div>
+  <textarea class="field" id="token-saida" readonly hidden style="margin-top:8px"></textarea>
+  <p class="hint" id="erro-admin" hidden style="color:#ff8a8a"></p>
+  <p class="hint">Depois de gerar, substitua <code>assets/prompts.enc</code> no repositório pelo arquivo baixado (ou cole o token no arquivo). Sem isso, a biblioteca hospedada não muda.</p>
+
+  <p class="hint">Tudo local: os prompts não passam por servidor. Quem tem o arquivo cifrado e a senha lê.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<div class="toast" id="toast" role="status">Copiado!</div>
+<script src="../assets/qrcode.min.js"></script>
+<script src="../assets/mural.js"></script>
+<script src="../assets/prompts.js"></script>
+</body>
+</html>
