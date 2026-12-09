@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biblioteca de prompts — Tecnologia · Cena Blumenau</title>
-<meta name="description" content="Biblioteca de prompts pessoais, cifrada com senha. Sem servidor.">
+<meta name="description" content="Biblioteca de prompts pessoais, liberada por tempo limitado. Sem servidor.">
 <link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/prompts.html">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -18,23 +18,22 @@
   <section class="tool-head">
     <span class="eyebrow">Prompts</span>
     <h1>Biblioteca <span>de prompts</span></h1>
-    <p class="lead">Prompts pessoais, cifrados com senha. Sem servidor, sem conta. Só quem tem a senha lê.</p>
+    <p class="lead">Prompts pessoais, liberados por tempo limitado. Sem servidor, sem conta, sem senha.</p>
   </section>
 
-  <div class="aviso">
-    <b>Como funciona:</b> os prompts ficam cifrados em um arquivo no site. Você digita a senha e a biblioteca abre no navegador. Para mudar os prompts, use “Montar biblioteca” e substitua o arquivo cifrado no repositório.
+  <div class="aviso" style="border-color:#ff8a8a">
+    <b>Acesso liberado por tempo limitado:</b> esta biblioteca está aberta sem senha agora. Em breve voltará a pedir senha.
   </div>
 
-  <h2><span class="n">→</span>Abrir biblioteca</h2>
-  <p class="sec-desc">Digite a senha para destravar os prompts.</p>
-  <div id="bloco-senha">
-    <label for="senha">Senha</label>
-    <input class="field" id="senha" type="password" autocomplete="off" placeholder="senha da biblioteca">
-    <button class="btn" id="btn-abrir" type="button">Abrir biblioteca</button>
-    <button class="btn ghost btn-mini" id="btn-usar-atual" type="button" hidden>Usar na montagem</button>
-    <p class="hint" id="status-arquivo"></p>
-    <p class="hint" id="erro" hidden style="color:#ff8a8a"></p>
+  <div class="aviso">
+    <b>Como funciona:</b> os prompts ficam num arquivo cifrado no site e abrem sozinhos, sem senha, por tempo limitado. Para mudar os prompts, use “Montar biblioteca” e substitua o arquivo cifrado no repositório.
   </div>
+
+  <h2><span class="n">→</span>Biblioteca aberta</h2>
+  <p class="sec-desc">Os prompts carregam sozinhos. Nenhuma senha é pedida.</p>
+  <p class="hint" id="status-arquivo"></p>
+  <p class="hint" id="erro" hidden style="color:#ff8a8a"></p>
+  <button class="btn ghost btn-mini" id="btn-usar-atual" type="button" hidden>Usar na montagem</button>
 
   <div id="bloco-biblioteca" hidden>
     <div class="row">
@@ -51,8 +50,7 @@
 
   <h2 style="margin-top:36px"><span class="n">→</span>Montar biblioteca</h2>
   <p class="sec-desc">Edite a lista e gere o arquivo cifrado para publicar.</p>
-  <label for="senha-admin">Senha da biblioteca</label>
-  <input class="field" id="senha-admin" type="password" autocomplete="off" placeholder="senha para cifrar">
+  <p class="hint">Durante o acesso liberado, a montagem usa a senha temporária do site. Não é preciso digitar senha.</p>
 
   <label for="titulo">Título</label>
   <input class="field" id="titulo" placeholder="Ex.: SQL — top 10 por grupo" autocomplete="off">

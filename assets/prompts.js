@@ -5,7 +5,7 @@
   'use strict';
 
   function $(id) { return document.getElementById(id); }
-  if (!$('btn-abrir')) return;
+  if (!$('btn-gerar')) return;
 
   function toast(msg) {
     var t = $('toast'); if (!t) return;
@@ -41,6 +41,9 @@
   var itensEditor = [];
   var tokenArquivo = '';
   var senhaAtual = '';
+  /* Acesso liberado por tempo limitado: senha fixa temporária, sem pedir ao leitor.
+     Quando o prazo acabar, remova esta constante e volte a exigir senha. */
+  var SENHA_TEMPORARIA = 'biblioteca-2026';
 
   async function carregarToken() {
     try {
@@ -122,7 +125,7 @@
       };
     });
     senhaAtual = senha;
-    $('bloco-senha').hidden = true;
+    if ($('bloco-senha')) $('bloco-senha').hidden = true;
     $('bloco-biblioteca').hidden = false;
     $('btn-usar-atual').hidden = false;
     mostrarErro('', 'erro');
@@ -138,7 +141,7 @@
     senhaAtual = '';
     $('lista-prompts').textContent = '';
     $('bloco-biblioteca').hidden = true;
-    $('bloco-senha').hidden = false;
+    if ($('bloco-senha')) $('bloco-senha').hidden = false;
     $('btn-usar-atual').hidden = true;
     if ($('senha')) $('senha').value = '';
   }
@@ -210,9 +213,7 @@
 
   async function gerarArquivo() {
     mostrarErro('', 'erro-admin');
-    var senha = ($('senha-admin').value || '').trim();
-    if (!senha) { mostrarErro('Digite a senha da biblioteca.', 'erro-admin'); return; }
-    if (senha.length < 8) { mostrarErro('Use uma senha com 8 caracteres ou mais.', 'erro-admin'); return; }
+    var senha = SENHA_TEMPORARIA;
     if (!itensEditor.length) { mostrarErro('Adicione ao menos um prompt.', 'erro-admin'); return; }
     if (!window.Mural || !window.Mural.cifrarRecado) {
       mostrarErro('A cifra não carregou. Recarregue a página.', 'erro-admin'); return;
@@ -245,20 +246,7 @@
   }
 
   /* eventos */
-  $('btn-abrir').addEventListener('click', async function () {
-    mostrarErro('', 'erro');
-    var senha = ($('senha').value || '').trim();
-    if (!senha) { mostrarErro('Digite a senha.', 'erro'); return; }
-    var btn = this;
-    btn.disabled = true; var rotulo = btn.textContent; btn.textContent = 'Abrindo…';
-    try {
-      await abrirBiblioteca(senha);
-    } catch (e) {
-      mostrarErro(String(e && e.message || e), 'erro');
-    } finally {
-      btn.disabled = false; btn.textContent = rotulo;
-    }
-  });
+  /* leitura sem senha: abertura automática acima. */
 
   if ($('btn-travar')) $('btn-travar').addEventListener('click', travar);
   if ($('busca')) $('busca').addEventListener('input', renderLista);
@@ -282,8 +270,15 @@
   });
 
   /* carga inicial */
-  carregarToken().then(function (t) {
+  carregarToken().then(async function (t) {
     tokenArquivo = t;
     atualizarStatusArquivo();
+    if (tokenArquivo) {
+      try {
+        await abrirBiblioteca(SENHA_TEMPORARIA);
+      } catch (e) {
+        mostrarErro(String(e && e.message || e), 'erro');
+      }
+    }
   });
 })();
