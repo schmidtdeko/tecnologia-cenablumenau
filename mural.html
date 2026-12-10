@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://tecnologia.cenablumenau.com.br/mural.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌘</text></svg>">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -24,29 +24,44 @@
     <p class="lead">Ou o quadro secreto do grupo. Escreva ou desenhe, proteja com uma senha e mande o link. O recado não passa por servidor nenhum.</p>
   </section>
 
-  <p class="aviso"><b>Como a privacidade funciona:</b> o recado é cifrado no seu navegador. O texto inteiro viaja no link, depois do sinal <code>#</code>. O navegador não envia essa parte ao servidor. Ninguém — nem o GitHub, nem o provedor — vê o recado ou quem escreveu. Só abre quem tem o link e a senha. A senha não fica guardada em lugar nenhum.</p>
+  <div class="como-usar">
+    <h2>Como usar</h2>
+    <ol>
+      <li><b>Escreva ou desenhe</b> o recado. O campo “para quem” é opcional.</li>
+      <li><b>Crie uma senha</b> de 12 caracteres ou mais e clique em “Criar recado cifrado”.</li>
+      <li><b>Copie o link</b> e mande a senha por outro caminho.</li>
+    </ol>
+    <span class="nota">O recado vai cifrado no link, depois do <code>#</code>. O navegador não envia essa parte ao servidor. O link fica no histórico do navegador: depois de abrir, use “Apagar o link do histórico”.</span>
+  </div>
 
+  <h2 class="passo"><span class="n">01</span>Escreva ou desenhe</h2>
   <label for="texto">Recado <span>(fica só dentro da cifra)</span></label>
   <textarea class="field" id="texto" maxlength="20000" placeholder="deixa o recado… pode escrever sem assinar"></textarea>
 
-  <div class="row">
-    <div class="col">
-      <label for="para">Para quem <span>(opcional, também vai cifrado)</span></label>
-      <input class="field" id="para" type="text" maxlength="80" autocomplete="off" placeholder="opcional — pode deixar em branco">
+  <details class="opcional">
+    <summary>Desenho e “para quem” (opcional)</summary>
+    <div class="conteudo">
+      <div class="row">
+        <div class="col">
+          <label for="para">Para quem <span>(opcional, também vai cifrado)</span></label>
+          <input class="field" id="para" type="text" maxlength="80" autocomplete="off" placeholder="opcional — pode deixar em branco">
+        </div>
+      </div>
+
+      <label>Desenho <span>(opcional — o desenho também vai cifrado)</span></label>
+      <div class="canvas-wrap"><canvas id="desenho" width="900" height="520" aria-label="Área de desenho do recado"></canvas></div>
+      <div class="canvas-bar">
+        <button class="chip ativo" type="button" data-cor="#00e676">verde</button>
+        <button class="chip" type="button" data-cor="#e8e8e8">branco</button>
+        <label class="mono" for="espessura" style="margin:0">traço</label>
+        <input id="espessura" type="range" min="1" max="14" value="3" aria-label="Espessura do traço">
+        <button class="btn ghost btn-mini" id="btn-limpar-desenho" type="button">Limpar desenho</button>
+        <span class="hint" id="aviso-desenho">A área está vazia.</span>
+      </div>
     </div>
-  </div>
+  </details>
 
-  <label>Desenho <span>(opcional — o desenho também vai cifrado)</span></label>
-  <div class="canvas-wrap"><canvas id="desenho" width="900" height="520" aria-label="Área de desenho do recado"></canvas></div>
-  <div class="canvas-bar">
-    <button class="chip ativo" type="button" data-cor="#00e676">verde</button>
-    <button class="chip" type="button" data-cor="#e8e8e8">branco</button>
-    <label class="mono" for="espessura" style="margin:0">traço</label>
-    <input id="espessura" type="range" min="1" max="14" value="3" aria-label="Espessura do traço">
-    <button class="btn ghost btn-mini" id="btn-limpar-desenho" type="button">Limpar desenho</button>
-    <span class="hint" id="aviso-desenho">A área está vazia.</span>
-  </div>
-
+  <h2 class="passo"><span class="n">02</span>Proteja com senha</h2>
   <div class="row">
     <div class="col">
       <label for="senha">Senha do recado <span>(12 caracteres ou mais)</span></label>
@@ -62,6 +77,7 @@
   <p class="out erro" id="erro-criar" hidden></p>
 
   <div class="out" id="saida" hidden>
+    <h2 class="passo"><span class="n">03</span>Envie o link</h2>
     <h4>Seu link</h4>
     <textarea class="field" id="link-saida" readonly rows="4" spellcheck="false"></textarea>
     <p class="hint" id="tamanho-link"></p>
@@ -82,7 +98,7 @@
     </div>
   </div>
 
-  <h2><span class="n">→</span>Recebi um link</h2>
+  <h2 class="passo"><span class="n">04</span>Receba um link</h2>
   <p class="sec-desc">Cole o link, ou abra direto o link que chegou.</p>
   <div class="row">
     <div class="col">

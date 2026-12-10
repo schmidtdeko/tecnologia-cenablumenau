@@ -6,7 +6,7 @@
 <title>Biblioteca de prompts — Tecnologia · Cena Blumenau</title>
 <meta name="description" content="Biblioteca de prompts pessoais, liberada por tempo limitado. Sem servidor.">
 <link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/prompts.html">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -21,12 +21,14 @@
     <p class="lead">Prompts pessoais, liberados por tempo limitado. Sem servidor, sem conta, sem senha.</p>
   </section>
 
-  <div class="aviso" style="border-color:#ff8a8a">
-    <b>Esta área está desbloqueada por tempo limitado:</b> a biblioteca está aberta sem senha agora. Em breve voltará a pedir senha.
-  </div>
-
-  <div class="aviso">
-    <b>Como funciona:</b> os prompts ficam num arquivo cifrado no site e abrem sozinhos, sem senha, por tempo limitado. Para mudar os prompts, edite o arquivo cifrado no repositório.
+  <div class="como-usar">
+    <h2>Como usar</h2>
+    <ol>
+      <li><b>Abra a biblioteca:</b> os prompts carregam sozinhos, sem senha.</li>
+      <li><b>Busque</b> pelo tema ou por uma palavra do prompt.</li>
+      <li><b>Copie</b> o prompt e cole na sua IA.</li>
+    </ol>
+    <span class="nota"><b>Acesso liberado por tempo limitado.</b> Os prompts vêm de um arquivo cifrado no site e não passam por servidor. Em breve a área voltará a pedir senha.</span>
   </div>
 
   <h2><span class="n">→</span>Biblioteca aberta</h2>
@@ -35,19 +37,11 @@
   <p class="hint" id="erro" hidden style="color:#ff8a8a"></p>
 
   <div id="bloco-biblioteca" hidden>
-    <div class="row">
-      <div class="col">
-        <label for="busca">Buscar</label>
-        <input class="field" id="busca" placeholder="palavra do prompt" autocomplete="off">
-      </div>
-      <div class="col" style="align-self:end">
-        <button class="btn ghost btn-mini" id="btn-travar" type="button">Travar</button>
-      </div>
-    </div>
+    <label for="busca">Buscar</label>
+    <input class="field" id="busca" placeholder="palavra do prompt" autocomplete="off">
     <div id="lista-prompts" style="margin-top:12px"></div>
   </div>
 
-  <p class="hint">Tudo local: os prompts não passam por servidor. Quem tem o arquivo cifrado e a senha lê.</p>
   <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
 </main>
 <div class="toast" id="toast" role="status">Copiado!</div>

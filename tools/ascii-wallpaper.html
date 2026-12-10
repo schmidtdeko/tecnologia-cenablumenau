@@ -6,7 +6,7 @@
 <title>Papel de parede ASCII — Tecnologia · Cena Blumenau</title>
 <meta name="description" content="Papel de parede animado em caracteres ASCII, rodando no navegador. Matrix, ondas, estrelas e ruído.">
 <link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/ascii-wallpaper.html">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 <style>
   html, body { margin: 0; padding: 0; overflow: hidden; background: #000; }
   #tela { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
@@ -24,8 +24,18 @@
   .painel button:hover { background: #222; }
   .painel .grupo { display: flex; gap: 6px; }
   .topbar { position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
+  .topbar-dir { display: flex; gap: 6px; align-items: center; }
   .topbar a { color: #e5e7eb; text-decoration: none; font-family: ui-monospace, monospace; font-size: 12px; background: rgba(0,0,0,.65); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.15); }
   .topbar a:hover { background: rgba(0,0,0,.85); }
+  .ajuda { position: relative; font-family: ui-monospace, monospace; font-size: 12px; }
+  .ajuda summary { list-style: none; cursor: pointer; color: #e5e7eb; background: rgba(0,0,0,.65); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.15); }
+  .ajuda summary::-webkit-details-marker { display: none; }
+  .ajuda summary:hover { background: rgba(0,0,0,.85); }
+  .ajuda-box { position: absolute; right: 0; top: calc(100% + 8px); width: min(320px, calc(100vw - 24px)); background: rgba(0,0,0,.94); border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: 12px 14px; color: #e5e7eb; font-size: 12px; line-height: 1.5; backdrop-filter: blur(6px); }
+  .ajuda-box b { display: block; margin-bottom: 6px; color: #39ff14; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
+  .ajuda-box ol { margin: 0; padding-left: 18px; }
+  .ajuda-box li { margin: 3px 0; }
+  .ajuda-box p { margin: 8px 0 0; color: #9ca3af; }
   @media (max-width: 600px) { .painel select, .painel input[type=range] { width: 90px; } }
 </style>
 </head>
@@ -33,7 +43,21 @@
 <canvas id="tela"></canvas>
 <div class="topbar">
   <a href="../index.html">← hub</a>
-  <a href="#" id="btn-full">tela cheia</a>
+  <div class="topbar-dir">
+    <details class="ajuda">
+      <summary>COMO USAR</summary>
+      <div class="ajuda-box">
+        <b>Como usar</b>
+        <ol>
+          <li>Escolha o modo e a cor.</li>
+          <li>Ajuste velocidade e densidade.</li>
+          <li>Use tela cheia ou baixe o PNG.</li>
+        </ol>
+        <p>Tudo roda no navegador; nada é enviado.</p>
+      </div>
+    </details>
+    <a href="#" id="btn-full">tela cheia</a>
+  </div>
 </div>
 <div class="painel">
   <label>Modo

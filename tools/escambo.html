@@ -6,7 +6,7 @@
 <title>Cartão de escambo — Tecnologia · Cena Blumenau</title>
 <meta name="description" content="Monta um cartão de troca (o que dou, o que quero) e gera link ou QR. Opcionalmente cifrado. Sem servidor.">
 <link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/escambo.html">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -21,10 +21,17 @@
     <p class="lead">Monte um cartão com o que você oferece e o que procura. Gere um link ou QR e mande para a pessoa. Sem servidor, sem conta. Cifra opcional.</p>
   </section>
 
-  <div class="aviso">
-    <b>Como funciona:</b> o cartão viaja no link (ou no QR). Se você usar senha, só quem tiver a senha lê. Não há lista de ofertas nem busca: a troca é direta, de pessoa para pessoa.
+  <div class="como-usar">
+    <h2>Como usar</h2>
+    <ol>
+      <li><b>Monte o cartão:</b> escreva o que oferece e o que procura.</li>
+      <li><b>Proteja se quiser:</b> use uma senha de 12 caracteres ou mais. Sem senha, qualquer pessoa com o link lê.</li>
+      <li><b>Gere e envie:</b> copie o link ou mostre o QR. Quem recebe cola o link em “Ler cartão recebido”.</li>
+    </ol>
+    <span class="nota">O cartão vai no link, não no servidor. O link fica no histórico do navegador: limpe depois de usar. Se usar senha, mande a senha por outro caminho.</span>
   </div>
 
+  <h2 class="passo"><span class="n">01</span>Monte o cartão</h2>
   <label for="ofereco">O que ofereço</label>
   <textarea class="field" id="ofereco" placeholder="Ex.: pedal de overdrive, cabo de 5 m, violão nylon…"></textarea>
 
@@ -45,16 +52,19 @@
   <label for="senha">Senha <span>(opcional, 12+ caracteres; deixa em branco para cartão aberto)</span></label>
   <input class="field" id="senha" type="password" autocomplete="off" placeholder="senha do cartão">
 
+  <h2 class="passo"><span class="n">02</span>Gere o link</h2>
   <button class="btn" id="btn-gerar" type="button">Gerar cartão</button>
   <button class="btn ghost" id="btn-exemplo" type="button">Exemplo</button>
-  <button class="btn ghost" id="btn-copiar" type="button">Copiar link</button>
-  <button class="btn ghost" id="btn-qr" type="button">Mostrar QR</button>
   <button class="btn ghost" id="btn-limpar" type="button">Limpar</button>
 
   <div class="out" id="saida" hidden>
     <label for="link-saida">Link do cartão</label>
     <textarea class="field" id="link-saida" readonly></textarea>
     <p class="hint" id="tamanho-link"></p>
+    <div class="row">
+      <button class="btn" id="btn-copiar" type="button">Copiar link</button>
+      <button class="btn ghost" id="btn-qr" type="button">Mostrar QR</button>
+    </div>
   </div>
 
   <div class="qr-wrap" id="qr-box" hidden>
@@ -63,7 +73,7 @@
     <button class="btn ghost btn-mini" id="btn-baixar-qr" type="button">Baixar QR (PNG)</button>
   </div>
 
-  <h2 style="margin-top:36px"><span class="n">→</span>Ler cartão recebido</h2>
+  <h2 class="passo"><span class="n">03</span>Leia um cartão recebido</h2>
   <p class="sec-desc">Cole o link que você recebeu. Se for cifrado, digite a senha.</p>
   <label for="link-colado">Link do cartão</label>
   <input class="field" id="link-colado" spellcheck="false" placeholder="https://…/tools/escambo.html#…" autocomplete="off">
@@ -76,7 +86,6 @@
   </div>
 
   <p class="hint" id="erro-criar" hidden style="color:#ff8a8a"></p>
-  <p class="hint">Tudo local: o cartão não passa por servidor. Quem tem o link (e a senha, se houver) lê.</p>
   <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
 </main>
 <div class="toast" id="toast" role="status">Copiado!</div>
