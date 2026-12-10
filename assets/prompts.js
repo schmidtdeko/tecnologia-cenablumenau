@@ -1,11 +1,17 @@
-/* Biblioteca de prompts — cifrada com senha, sem servidor.
-   Os prompts ficam em assets/prompts.enc (um token v1....). A senha
-   destrava no navegador. A montagem gera um novo token para publicar. */
+/* Biblioteca de prompts — aberta de propósito, sem servidor.
+   Os prompts ficam em assets/prompts.enc (um token v1....), que só esconde o
+   conteúdo de quem baixa o arquivo solto. A biblioteca abre sozinha: nenhuma
+   senha é pedida a quem lê. Para trocar os prompts, peça a regeneração do
+   arquivo — não há editor nesta página. */
 (function () {
   'use strict';
 
   function $(id) { return document.getElementById(id); }
   if (!$('lista-prompts')) return;
+
+  /* chave interna fixa: não é segredo do leitor, é só o que abre o .enc.
+     O site é estático e nada é enviado a servidor. */
+  var CHAVE_INTERNA = 'biblioteca-2026';
 
   function toast(msg) {
     var t = $('toast'); if (!t) return;
@@ -25,25 +31,13 @@
     try { document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
   }
-  function mostrarErro(msg, id) {
-    var el = $(id || 'erro');
+  function mostrarErro(msg) {
+    var el = $('erro');
     if (!el) return;
     el.textContent = msg; el.hidden = !msg;
   }
 
-  function escapar(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-    });
-  }
-
   var prompts = [];
-  var itensEditor = [];
-  var tokenArquivo = '';
-  var senhaAtual = '';
-  /* Acesso liberado por tempo limitado: senha fixa temporária, sem pedir ao leitor.
-     Quando o prazo acabar, remova esta constante e volte a exigir senha. */
-  var SENHA_TEMPORARIA = 'biblioteca-2026';
 
   async function carregarToken() {
     try {
@@ -51,16 +45,6 @@
       if (!res.ok) return '';
       return (await res.text()).trim();
     } catch (e) { return ''; }
-  }
-
-  function atualizarStatusArquivo() {
-    var el = $('status-arquivo');
-    if (!el) return;
-    if (tokenArquivo) {
-      el.textContent = 'Arquivo cifrado encontrado. Digite a senha para abrir.';
-    } else {
-      el.textContent = 'Nenhum arquivo cifrado encontrado ainda. Use “Montar biblioteca” para criar.';
-    }
   }
 
   function renderPromptCard(card) {
@@ -111,10 +95,10 @@
     filtrados.forEach(function (c) { box.appendChild(renderPromptCard(c)); });
   }
 
-  async function abrirBiblioteca(senha) {
-    if (!tokenArquivo) throw new Error('Nenhum arquivo cifrado encontrado.');
-    if (!window.Mural || !window.Mural.abrirRecado) throw new Error('A cifra não carregou. Recarregue a página.');
-    var nota = await window.Mural.abrirRecado(tokenArquivo, senha);
+  async function abrirBiblioteca(token, senha) {
+    if (!token) throw new Error('Nenhum arquivo de prompts encontrado.');
+    if (!window.Mural || !window.Mural.abrirRecado) throw new Error('O abre-arquivo não carregou. Recarregue a página.');
+    var nota = await window.Mural.abrirRecado(token, senha);
     var dados = JSON.parse(nota.text);
     if (!Array.isArray(dados)) throw new Error('Arquivo inválido.');
     prompts = dados.map(function (x) {
@@ -124,11 +108,8 @@
         tags: Array.isArray(x && x.tags) ? x.tags.map(function (t) { return String(t); }) : []
       };
     });
-    senhaAtual = senha;
-    if ($('bloco-senha')) $('bloco-senha').hidden = true;
     $('bloco-biblioteca').hidden = false;
-    if ($('btn-usar-atual')) $('btn-usar-atual').hidden = false;
-    mostrarErro('', 'erro');
+    mostrarErro('');
     renderLista();
     setTimeout(function () {
       var alvo = $('bloco-biblioteca');
@@ -136,149 +117,14 @@
     }, 50);
   }
 
-  function travar() {
-    prompts = [];
-    senhaAtual = '';
-    $('lista-prompts').textContent = '';
-    $('bloco-biblioteca').hidden = true;
-    if ($('bloco-senha')) $('bloco-senha').hidden = false;
-    if ($('btn-usar-atual')) $('btn-usar-atual').hidden = true;
-    if ($('senha')) $('senha').value = '';
-  }
-
-  /* editor */
-  function renderEditor() {
-    var box = $('lista-editor');
-    if (!box) return;
-    box.textContent = '';
-    if (!itensEditor.length) {
-      var vazio = document.createElement('p');
-      vazio.className = 'hint';
-      vazio.textContent = 'Nenhum prompt na lista ainda.';
-      box.appendChild(vazio);
-      return;
-    }
-    itensEditor.forEach(function (item, idx) {
-      var wrap = document.createElement('div');
-      wrap.className = 'out';
-      wrap.style.marginTop = '8px';
-      var h = document.createElement('h3');
-      h.textContent = (idx + 1) + '. ' + (item.title || 'Sem título');
-      wrap.appendChild(h);
-      if (item.tags && item.tags.length) {
-        var p = document.createElement('p');
-        p.className = 'hint';
-        p.textContent = item.tags.join(' · ');
-        wrap.appendChild(p);
-      }
-      var pre = document.createElement('pre');
-      pre.style.whiteSpace = 'pre-wrap';
-      pre.style.margin = '8px 0 0';
-      pre.textContent = item.prompt || '';
-      wrap.appendChild(pre);
-      var btn = document.createElement('button');
-      btn.className = 'btn ghost btn-mini';
-      btn.type = 'button';
-      btn.textContent = 'Remover';
-      btn.style.marginTop = '8px';
-      btn.addEventListener('click', function () {
-        itensEditor.splice(idx, 1);
-        renderEditor();
-      });
-      wrap.appendChild(btn);
-      box.appendChild(wrap);
-    });
-  }
-
-  function adicionarItem() {
-    mostrarErro('', 'erro-admin');
-    var titulo = ($('titulo').value || '').trim();
-    var prompt = ($('prompt').value || '').trim();
-    var tags = ($('tags').value || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
-    if (!titulo && !prompt) {
-      mostrarErro('Escreva ao menos um título ou um prompt.', 'erro-admin');
-      return;
-    }
-    if (!prompt) {
-      mostrarErro('O prompt não pode ficar vazio.', 'erro-admin');
-      return;
-    }
-    itensEditor.push({ title: titulo, prompt: prompt, tags: tags });
-    renderEditor();
-    $('titulo').value = '';
-    $('tags').value = '';
-    $('prompt').value = '';
-    toast('Prompt adicionado');
-  }
-
-  async function gerarArquivo() {
-    mostrarErro('', 'erro-admin');
-    var senha = SENHA_TEMPORARIA;
-    if (!itensEditor.length) { mostrarErro('Adicione ao menos um prompt.', 'erro-admin'); return; }
-    if (!window.Mural || !window.Mural.cifrarRecado) {
-      mostrarErro('A cifra não carregou. Recarregue a página.', 'erro-admin'); return;
-    }
-    var btn = $('btn-gerar');
-    var rotulo = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Cifrando…';
-    try {
-      var token = await window.Mural.cifrarRecado(
-        { text: JSON.stringify(itensEditor), drawing: null, to: '', ts: Date.now() },
-        senha
-      );
-      var saida = $('token-saida');
-      saida.value = token;
-      saida.hidden = false;
-      setTimeout(function () {
-        var alvo = saida;
-        if (alvo) window.scrollTo({ top: Math.max(0, alvo.offsetTop - 70), behavior: 'smooth' });
-      }, 50);
-      var a = document.createElement('a');
-      a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(token);
-      a.download = 'prompts.enc';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      toast('Arquivo gerado');
-    } catch (e) {
-      mostrarErro(String(e && e.message || e), 'erro-admin');
-    } finally {
-      btn.disabled = false; btn.textContent = rotulo;
-    }
-  }
-
-  /* eventos */
-  /* leitura sem senha: abertura automática acima. */
-
-  if ($('btn-travar')) $('btn-travar').addEventListener('click', travar);
   if ($('busca')) $('busca').addEventListener('input', renderLista);
 
-  if ($('btn-add')) $('btn-add').addEventListener('click', adicionarItem);
-  if ($('btn-limpar-editor')) $('btn-limpar-editor').addEventListener('click', function () {
-    $('titulo').value = ''; $('tags').value = ''; $('prompt').value = '';
-  });
-  if ($('btn-gerar')) $('btn-gerar').addEventListener('click', gerarArquivo);
-  if ($('btn-copiar-token')) $('btn-copiar-token').addEventListener('click', function () {
-    var v = $('token-saida').value;
-    if (v) copiar(v, this);
-  });
-
-  if ($('btn-usar-atual')) $('btn-usar-atual').addEventListener('click', function () {
-    if (!prompts.length) { mostrarErro('Abra a biblioteca primeiro.', 'erro-admin'); return; }
-    itensEditor = prompts.map(function (x) { return { title: x.title, prompt: x.prompt, tags: x.tags.slice() }; });
-    if ($('senha-admin')) $('senha-admin').value = senhaAtual;
-    renderEditor();
-    toast('Biblioteca atual enviada para a montagem');
-  });
-
-  /* carga inicial */
+  /* carga inicial: abre sozinha, sem pedir senha */
   carregarToken().then(async function (t) {
-    tokenArquivo = t;
-    atualizarStatusArquivo();
-    if (tokenArquivo) {
-      try {
-        await abrirBiblioteca(SENHA_TEMPORARIA);
-      } catch (e) {
-        mostrarErro(String(e && e.message || e), 'erro');
-      }
+    try {
+      await abrirBiblioteca(t, CHAVE_INTERNA);
+    } catch (e) {
+      mostrarErro(String(e && e.message || e));
     }
   });
 })();

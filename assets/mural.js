@@ -213,7 +213,7 @@
     /* o mural.js também vai embutido no arquivo baixado; lá não existe esta interface */
     if (!$('btn-criar')) return;
     var canvas = $('desenho'), ctx = canvas ? canvas.getContext('2d') : null;
-    var corAtual = '#00e676', espessura = 3, desenhando = false, temTinta = false, ultimo = null;
+    var corAtual = '#39ff14', espessura = 3, desenhando = false, temTinta = false, ultimo = null;
     var tracos = [], atual = null, totalPontos = 0;
     var tokenAtual = '', linkAtual = '', fonteMural = '', tokenArquivo = '';
 
@@ -445,8 +445,8 @@
         'main{max-width:640px;margin:0 auto}h1{font-size:22px;margin:0 0 8px}' +
         '.hint{color:#9aa39d;font-size:13px;margin:0 0 18px}label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9aa39d;margin:16px 0 6px}' +
         'input{width:100%;box-sizing:border-box;padding:12px;background:#121614;color:#e8e8e8;border:1px solid #2a322e;border-radius:2px;font-size:16px}' +
-        'button{margin-top:12px;padding:12px 20px;background:#00e676;color:#000;border:0;border-radius:2px;font-weight:700;font-size:15px;cursor:pointer}' +
-        '#recado{margin-top:22px;border-top:2px solid #00e676;padding-top:16px}#recado[hidden]{display:none}' +
+        'button{margin-top:12px;padding:12px 20px;background:#39ff14;color:#000;border:0;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer}' +
+        '#recado{margin-top:22px;border-top:2px solid #39ff14;padding-top:16px}#recado[hidden]{display:none}' +
         '#recado p{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace;font-size:14px}' +
         '#recado img,#recado canvas{max-width:100%;height:auto;border:1px solid #2a322e;background:#000}' +
         '.erro{color:#ff6b6b;font-size:14px}' +
@@ -588,10 +588,6 @@
         bCopiar.addEventListener('click', function () { copiar(nota.text, bCopiar); });
         acoes.appendChild(bCopiar);
       }
-      var bCofre = document.createElement('button');
-      bCofre.type = 'button'; bCofre.className = 'btn ghost btn-mini'; bCofre.textContent = 'Guardar no cofre';
-      bCofre.addEventListener('click', function () { guardarNoCofre(tokenAtual); toast('Guardado no cofre deste aparelho'); });
-      acoes.appendChild(bCofre);
       if (window.location.hash) {
         var bLimpar = document.createElement('button');
         bLimpar.type = 'button'; bLimpar.className = 'btn ghost btn-mini'; bLimpar.textContent = 'Apagar o link do histórico';
@@ -605,48 +601,6 @@
       box.appendChild(acoes);
     }
 
-    /* cofre local: guarda só a cifra, nunca o texto */
-    function lerCofre() {
-      try { return JSON.parse(localStorage.getItem('mural-cofre') || '[]'); } catch (e) { return []; }
-    }
-    function salvarCofre(lista) {
-      try { localStorage.setItem('mural-cofre', JSON.stringify(lista.slice(0, 40))); } catch (e) {}
-    }
-    function guardarNoCofre(tok) {
-      if (!tok) return;
-      var lista = lerCofre();
-      if (lista.some(function (i) { return i.t === tok; })) return;
-      lista.unshift({ t: tok, at: Date.now() });
-      salvarCofre(lista);
-      pintarCofre();
-    }
-    function pintarCofre() {
-      var box = $('cofre');
-      if (!box) return;
-      var lista = lerCofre();
-      box.textContent = '';
-      $('cofre-vazio').hidden = lista.length > 0;
-      lista.forEach(function (item, i) {
-        var linha = document.createElement('div');
-        linha.className = 'cofre-item';
-        var nome = document.createElement('span');
-        nome.textContent = 'recado #' + (i + 1) + ' · ' + new Date(item.at).toLocaleDateString('pt-BR');
-        var acoes = document.createElement('span');
-        var abrir = document.createElement('button');
-        abrir.type = 'button'; abrir.className = 'btn ghost btn-mini'; abrir.textContent = 'abrir';
-        abrir.addEventListener('click', function () { usarToken(item.t); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-        var fora = document.createElement('button');
-        fora.type = 'button'; fora.className = 'btn ghost btn-mini'; fora.textContent = 'remover';
-        fora.addEventListener('click', function () {
-          var nova = lerCofre().filter(function (x) { return x.t !== item.t; });
-          salvarCofre(nova); pintarCofre();
-        });
-        acoes.appendChild(abrir); acoes.appendChild(fora);
-        linha.appendChild(nome); linha.appendChild(acoes);
-        box.appendChild(linha);
-      });
-    }
-    pintarCofre();
     if (doHash) setTimeout(function () { $('abrir-senha').focus(); }, 50);
 
     /* guarda o próprio código para embutir no arquivo baixado */

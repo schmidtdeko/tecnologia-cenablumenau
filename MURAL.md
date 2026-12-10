@@ -38,7 +38,7 @@ recuperável. Ela não aparece no link.
 - O servidor não registra IP junto do recado, porque não recebe o recado.
 - AES-GCM autentica a cifra: se alguém alterar um byte do link, a abertura falha.
 - Senha errada e link alterado dão a mesma mensagem, sem indicar qual dos dois.
-- O cofre local guarda só o token cifrado. Sem a senha, não abre.
+- Nada é guardado no navegador. O recado vive só no link; o link fica no histórico até você usar “Apagar o link do histórico”.
 
 ## O que não está garantido
 

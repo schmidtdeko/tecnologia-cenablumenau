@@ -5,11 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mural privado — Tecnologia · Cena Blumenau</title>
 <meta name="description" content="Recado cifrado no link: escreva, desenhe, mande a senha por outro caminho. Nada vai para servidor nenhum. Sem conta, sem nome, sem rastro.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tecnologia — Cena Blumenau">
+<meta property="og:url" content="https://tecnologia.cenablumenau.com.br/mural.html">
+<meta property="og:title" content="Mural privado — Tecnologia · Cena Blumenau">
+<meta property="og:description" content="Recado cifrado no link: escreva, desenhe, mande a senha por outro caminho. Nada vai para servidor nenhum. Sem conta, sem nome, sem rastro.">
+<meta property="og:image" content="https://tecnologia.cenablumenau.com.br/assets/og/mural.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Recado secreto: Escreva ou desenhe, proteja com senha e mande o link.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mural privado — Tecnologia · Cena Blumenau">
+<meta name="twitter:description" content="Recado cifrado no link: escreva, desenhe, mande a senha por outro caminho. Nada vai para servidor nenhum. Sem conta, sem nome, sem rastro.">
+<meta name="twitter:image" content="https://tecnologia.cenablumenau.com.br/assets/og/mural.png">
+<meta name="twitter:image:alt" content="Recado secreto: Escreva ou desenhe, proteja com senha e mande o link.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://tecnologia.cenablumenau.com.br/mural.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌘</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -51,7 +67,7 @@
       <label>Desenho <span>(opcional — o desenho também vai cifrado)</span></label>
       <div class="canvas-wrap"><canvas id="desenho" width="900" height="520" aria-label="Área de desenho do recado"></canvas></div>
       <div class="canvas-bar">
-        <button class="chip ativo" type="button" data-cor="#00e676">verde</button>
+        <button class="chip ativo" type="button" data-cor="#39ff14">verde</button>
         <button class="chip" type="button" data-cor="#e8e8e8">branco</button>
         <label class="mono" for="espessura" style="margin:0">traço</label>
         <input id="espessura" type="range" min="1" max="14" value="3" aria-label="Espessura do traço">
@@ -121,11 +137,6 @@
 
   <div class="recado" id="recado" hidden></div>
 
-  <h2><span class="n">★</span>Cofre deste aparelho</h2>
-  <p class="sec-desc">Guarda só os links cifrados neste navegador. O texto não é guardado. Se limpar os dados do navegador, o cofre some.</p>
-  <div id="cofre"></div>
-  <p class="hint" id="cofre-vazio">Nada guardado ainda.</p>
-
   <h2><span class="n">!</span>O que esta página não faz</h2>
   <ul class="limites">
     <li>Não mostra o endereço IP de quem abriu. O site é estático e não tem banco de dados.</li>
@@ -139,6 +150,6 @@
 </main>
 <div class="toast" id="toast" role="status">Copiado!</div>
 <script src="assets/qrcode.min.js"></script>
-<script src="assets/mural.js"></script>
+<script src="assets/mural.js?v=6"></script>
 </body>
 </html>
