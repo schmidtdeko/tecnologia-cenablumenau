@@ -1,5 +1,21 @@
 /* Markdown preview — parser pequeno, sem dependências, funções puras + DOM */
-function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+// Escapa tudo o que pode sair de um atributo ou virar tag: & < > " '.
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+// Só devolve a URL se o esquema for seguro. A URL chega já escapada por esc(),
+// então decodifica as entidades antes de inspecionar: sem isso, "java&Tab;script:"
+// passaria, porque o navegador decodifica a entidade e remove o tab. Navegadores
+// também removem controles/espaços do início da URL antes de resolver o esquema.
+function safeUrl(url) {
+  var decoded = url.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  // Decodifica referências numéricas (&#106; = 'j') e as nomeadas que viram
+  // controle ou pontuação, para o teste de esquema ver a URL real.
+  decoded = decoded.replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); })
+    .replace(/&#(\d+);/g, function (m, d) { return String.fromCharCode(parseInt(d, 10)); })
+    .replace(/&tab;/gi, '\t').replace(/&newline;/gi, '\n').replace(/&colon;/gi, ':');
+  var clean = decoded.replace(/[\x00-\x20]+/g, '');
+  if (/^(javascript|data|vbscript):/i.test(clean)) return '#';
+  return url;
+}
 function inline(md) {
   var out = esc(md);
   out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -7,8 +23,8 @@ function inline(md) {
   out = out.replace(/__([^_]+)__/g, '<strong>$1</strong>');
   out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   out = out.replace(/_([^_]+)_/g, '<em>$1</em>');
-  out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2">');
-  out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, function (m, alt, src) { return '<img alt="' + alt + '" src="' + safeUrl(src) + '">'; });
+  out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (m, text, href) { return '<a href="' + safeUrl(href) + '" target="_blank" rel="noopener">' + text + '</a>'; });
   return out;
 }
 function markdownToHtml(md) {
@@ -68,4 +84,4 @@ if (typeof document !== 'undefined') {
     run();
   });
 }
-if (typeof module !== 'undefined') { module.exports = { markdownToHtml: markdownToHtml, inline: inline }; }
+if (typeof module !== 'undefined') { module.exports = { markdownToHtml: markdownToHtml, inline: inline, safeUrl: safeUrl }; }
