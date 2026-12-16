@@ -8,7 +8,7 @@ function splitWords(input) {
 }
 function convertCase(input) {
   var words = splitWords(input);
-  if (!words.length) return { camel: '', pascal: '', snake: '', kebab: '', upperSnake: '', title: '', constant: '' };
+  if (!words.length) return { camel: '', pascal: '', snake: '', kebab: '', upperSnake: '', title: '' };
   var lower = words.map(function (w) { return w.toLowerCase(); });
   var cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); };
   return {
@@ -17,8 +17,7 @@ function convertCase(input) {
     snake: lower.join('_'),
     kebab: lower.join('-'),
     upperSnake: lower.join('_').toUpperCase(),
-    title: lower.map(cap).join(' '),
-    constant: lower.join('_').toUpperCase()
+    title: lower.map(cap).join(' ')
   };
 }
 function copyText(text, btn) {

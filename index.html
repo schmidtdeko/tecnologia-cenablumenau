@@ -213,9 +213,20 @@
   function renderFavs(){
     var list=cards.filter(function(c){ return favs[c.getAttribute('href')]; });
     favGrade.innerHTML=''; favTitulo.hidden=list.length===0; favGrade.hidden=list.length===0;
-    list.forEach(function(c){ favGrade.appendChild(c.cloneNode(true)); });
-    favGrade.querySelectorAll('.fav').forEach(function(b){
-      b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); });
+    list.forEach(function(c){
+      var clone=c.cloneNode(true);
+      clone.querySelectorAll('.fav').forEach(function(b){
+        b.addEventListener('click', function(ev){
+          ev.preventDefault(); ev.stopPropagation();
+          var href=c.getAttribute('href');
+          delete favs[href]; salvarFavs();
+          var orig=c.querySelector('.fav');
+          if (orig) { orig.textContent='☆'; orig.classList.remove('ativo'); }
+          toast('Favorito removido');
+          filtrar();
+        });
+      });
+      favGrade.appendChild(clone);
     });
   }
   function atualizarToggle(){

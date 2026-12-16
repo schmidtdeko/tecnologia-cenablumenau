@@ -1,7 +1,9 @@
 /* Comparador de texto / Diff — LCS por linha, funções puras + DOM */
+var DIFF_MAX_CELULAS = 1000000;
 function diffLines(a, b) {
   var A = a.split('\n'), B = b.split('\n');
   var n = A.length, m = B.length;
+  if ((n + 1) * (m + 1) > DIFF_MAX_CELULAS) throw new Error('Textos grandes demais para comparar: ' + n + ' × ' + m + ' linhas (limite de ' + DIFF_MAX_CELULAS + ' combinações). Recorte em pedaços menores.');
   var dp = [];
   for (var i = 0; i <= n; i++) { dp[i] = []; for (var j = 0; j <= m; j++) dp[i][j] = 0; }
   for (i = n - 1; i >= 0; i--) for (var j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
@@ -37,7 +39,13 @@ if (typeof document !== 'undefined') {
     var a = $('texto-a'), b = $('texto-b'), saida = $('saida');
     function run() {
       if (!a.value && !b.value) { saida.hidden = true; return; }
-      var ops = diffLines(a.value, b.value), st = diffStats(ops);
+      var ops, st;
+      try { ops = diffLines(a.value, b.value); st = diffStats(ops); }
+      catch (e) {
+        saida.hidden = false; saida.className = 'out erro';
+        saida.textContent = 'Erro: ' + (e && e.message || e);
+        return;
+      }
       var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
       saida.hidden = false; saida.className = 'out ok';
       saida.innerHTML = '<h4>' + st.add + ' adicionada(s) · ' + st.del + ' removida(s) · ' + st.same + ' igual(is)</h4>' +
@@ -58,4 +66,4 @@ if (typeof document !== 'undefined') {
     $('btn-limpar').addEventListener('click', function () { a.value = ''; b.value = ''; saida.hidden = true; });
   });
 }
-if (typeof module !== 'undefined') { module.exports = { diffLines: diffLines, diffStats: diffStats }; }
+if (typeof module !== 'undefined') { module.exports = { diffLines: diffLines, diffStats: diffStats, DIFF_MAX_CELULAS: DIFF_MAX_CELULAS }; }

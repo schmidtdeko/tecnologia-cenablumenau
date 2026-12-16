@@ -1,4 +1,7 @@
 /* JSON → SQL INSERT — funções puras + DOM */
+function sqlIdent(name) {
+  return '"' + String(name).replace(/"/g, '""') + '"';
+}
 function sqlValue(v) {
   if (v === null || v === undefined) return 'NULL';
   if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE';
@@ -13,14 +16,15 @@ function jsonToSql(input, tabela, modo) {
   var cols = [];
   data.forEach(function (r) { Object.keys(r).forEach(function (k) { if (cols.indexOf(k) === -1) cols.push(k); }); });
   var t = (tabela || 'tabela').replace(/[^A-Za-z0-9_]/g, '') || 'tabela';
+  var tabelaSql = sqlIdent(t), colunasSql = cols.map(sqlIdent).join(', ');
   var linhas = data.map(function (r) {
     return '(' + cols.map(function (c) { return sqlValue(r[c]); }).join(', ') + ')';
   });
   if (modo === 'multiplo') {
-    return 'INSERT INTO ' + t + ' (' + cols.join(', ') + ') VALUES\n' + linhas.join(',\n') + ';';
+    return 'INSERT INTO ' + tabelaSql + ' (' + colunasSql + ') VALUES\n' + linhas.join(',\n') + ';';
   }
   return data.map(function (r) {
-    return 'INSERT INTO ' + t + ' (' + cols.join(', ') + ') VALUES (' + cols.map(function (c) { return sqlValue(r[c]); }).join(', ') + ');';
+    return 'INSERT INTO ' + tabelaSql + ' (' + colunasSql + ') VALUES (' + cols.map(function (c) { return sqlValue(r[c]); }).join(', ') + ');';
   }).join('\n');
 }
 function copyText(text, btn) {
@@ -58,4 +62,4 @@ if (typeof document !== 'undefined') {
     $('btn-limpar').addEventListener('click', function () { entrada.value = ''; saida.hidden = true; });
   });
 }
-if (typeof module !== 'undefined') { module.exports = { jsonToSql: jsonToSql, sqlValue: sqlValue }; }
+if (typeof module !== 'undefined') { module.exports = { jsonToSql: jsonToSql, sqlValue: sqlValue, sqlIdent: sqlIdent }; }

@@ -64,6 +64,25 @@ module.exports = [
     assert.strictEqual(d.ok, true);
     assert.strictEqual(d.descricao, 'Roda às 09:00, todos os dias.');
   } },
+  { name: 'descrever: dia do mês restrito E dia da semana restrito usa ou', fn: function () {
+    var d = c.descrever('0 9 1 * 1');
+    assert.strictEqual(d.ok, true);
+    assert.ok(/dia 1/.test(d.descricao), d.descricao);
+    assert.ok(/segunda-feira/.test(d.descricao), d.descricao);
+    assert.ok(/ ou /.test(d.descricao), d.descricao);
+  } },
+  { name: 'descrever: só dia do mês e só dia da semana não mudam', fn: function () {
+    assert.strictEqual(c.descrever('0 9 15 * *').descricao, 'Roda às 09:00, somente no dia 15 do mês.');
+    assert.strictEqual(c.descrever('0 9 * * 1').descricao, 'Roda às 09:00, somente aos segunda-feiras.');
+  } },
+  { name: 'parseCron rejeita lixo numérico (1x, x1, passo com lixo)', fn: function () {
+    assert.strictEqual(c.parseCron('1x * * * *').ok, false);
+    assert.strictEqual(c.parseCron('x1 * * * *').ok, false);
+    assert.strictEqual(c.parseCron('1,2x * * * *').ok, false);
+    assert.strictEqual(c.parseCron('*/5x * * * *').ok, false);
+    assert.strictEqual(c.parseCron('1 * * * *').ok, true);
+    assert.strictEqual(c.parseCron('*/5 * * * *').ok, true);
+  } },
   { name: 'descrever expressão inválida', fn: function () {
     assert.strictEqual(c.descrever('99 99 * * *').ok, false);
   } },

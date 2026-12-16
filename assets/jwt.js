@@ -13,6 +13,18 @@ function b64urlEncode(str) {
   bytes.forEach(function (b) { bin += String.fromCharCode(b); });
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function jwtResultHtml(d) {
+  var html = '<h4>Header</h4>' + escapeHtml(JSON.stringify(d.header, null, 2))
+    + '\n\n<h4>Payload</h4>' + escapeHtml(JSON.stringify(d.payload, null, 2));
+  if (d.expiresAt) {
+    html += '\n\n<h4>Expiração</h4>' + escapeHtml(d.expiresAt + (d.expired ? ' — EXPIRADO' : ' — válido, faltam ' + d.expiresInSeconds + 's'));
+  }
+  html += '\n\n<h4>Assinatura</h4>' + escapeHtml(d.signature) + '\n(assinatura não verificada aqui — só decodificação, sem segredo)';
+  return html;
+}
 function jwtDecode(token) {
   var parts = String(token).trim().split('.');
   if (parts.length !== 3) throw new Error('JWT precisa de 3 partes separadas por ponto (header.payload.signature).');
@@ -54,13 +66,7 @@ if (typeof document !== 'undefined') {
       try {
         var d = jwtDecode(jwtIn.value);
         jwtOut.hidden = false; jwtOut.className = 'out ok';
-        var html = '<h4>Header</h4>' + JSON.stringify(d.header, null, 2)
-          + '\n\n<h4>Payload</h4>' + JSON.stringify(d.payload, null, 2);
-        if (d.expiresAt) {
-          html += '\n\n<h4>Expiração</h4>' + d.expiresAt + (d.expired ? ' — EXPIRADO' : ' — válido, faltam ' + d.expiresInSeconds + 's');
-        }
-        html += '\n\n<h4>Assinatura</h4>' + d.signature + '\n(assinatura não verificada aqui — só decodificação, sem segredo)';
-        jwtOut.innerHTML = html.replace(/</g, '&lt;').replace(/&lt;h4&gt;/g, '<h4>').replace(/&lt;\/h4&gt;/g, '</h4>');
+        jwtOut.innerHTML = jwtResultHtml(d);
       } catch (e) {
         jwtOut.hidden = false; jwtOut.className = 'out erro';
         jwtOut.textContent = 'Não deu pra decodificar: ' + (e && e.message || e);
@@ -83,4 +89,4 @@ if (typeof document !== 'undefined') {
     });
   });
 }
-if (typeof module !== 'undefined') { module.exports = { jwtDecode: jwtDecode, base64Encode: base64Encode, base64Decode: base64Decode, b64urlEncode: b64urlEncode, b64urlDecode: b64urlDecode }; }
+if (typeof module !== 'undefined') { module.exports = { jwtDecode: jwtDecode, jwtResultHtml: jwtResultHtml, escapeHtml: escapeHtml, base64Encode: base64Encode, base64Decode: base64Decode, b64urlEncode: b64urlEncode, b64urlDecode: b64urlDecode }; }

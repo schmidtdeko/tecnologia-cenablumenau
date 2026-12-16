@@ -126,8 +126,12 @@
     } catch (e) { return null; }
   }
   async function descomprimir(bytes) {
-    var fluxo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    return new Uint8Array(await new Response(fluxo).arrayBuffer());
+    try {
+      var fluxo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Uint8Array(await new Response(fluxo).arrayBuffer());
+    } catch (e) {
+      throw new Error('Não abriu. Senha errada ou link alterado.');
+    }
   }
 
   async function derivarChave(senha, salt, iteracoes) {
@@ -182,8 +186,13 @@
       throw new Error('Não abriu. Senha errada ou link alterado.');
     }
     var bytes = new Uint8Array(plano);
-    if (flag === 1) bytes = await descomprimir(bytes);
-    var dados = JSON.parse(deUtf8(bytes));
+    if (flag === 1) {
+      try { bytes = await descomprimir(bytes); }
+      catch (e) { throw new Error('Não abriu. Senha errada ou link alterado.'); }
+    }
+    var dados;
+    try { dados = JSON.parse(deUtf8(bytes)); }
+    catch (e) { throw new Error('Não abriu. Senha errada ou link alterado.'); }
     return { text: dados.t || '', drawing: dados.d || null, to: dados.p || '', ts: dados.ts || null };
   }
 
