@@ -9,7 +9,7 @@ function parseField(field, min, max, nomes) {
   var partes = field.split(',');
   for (var p = 0; p < partes.length; p++) {
     var parte = partes[p], step = 1;
-    if (parte.indexOf('/') !== -1) { var sp = parte.split('/'); parte = sp[0]; step = parseInt(sp[1], 10); if (!step || step < 1) return { ok: false, error: 'passo inválido em "' + partes[p] + '"' }; }
+    if (parte.indexOf('/') !== -1) { var sp = parte.split('/'); parte = sp[0]; if (!/^\d+$/.test(sp[1])) return { ok: false, error: 'passo inválido em "' + partes[p] + '"' }; step = parseInt(sp[1], 10); if (!step || step < 1) return { ok: false, error: 'passo inválido em "' + partes[p] + '"' }; }
     var lo, hi;
     if (parte === '*') { lo = min; hi = max; }
     else if (parte.indexOf('-') !== -1) { var r = parte.split('-'); lo = toNum(r[0], nomes); hi = toNum(r[1], nomes); }
@@ -21,8 +21,8 @@ function parseField(field, min, max, nomes) {
 }
 function toNum(s, nomes) {
   if (nomes && nomes[s.toLowerCase()] !== undefined) return nomes[s.toLowerCase()];
-  var n = parseInt(s, 10);
-  return isNaN(n) ? null : n;
+  if (!/^\d+$/.test(s)) return null;
+  return parseInt(s, 10);
 }
 var ATALHOS = { '@yearly': '0 0 1 1 *', '@annually': '0 0 1 1 *', '@monthly': '0 0 1 * *', '@weekly': '0 0 * * 0', '@daily': '0 0 * * *', '@midnight': '0 0 * * *', '@hourly': '0 * * * *' };
 function parseCron(expr) {
@@ -64,7 +64,8 @@ function descrever(expr) {
   var meses = Object.keys(f[3]).map(Number).sort(function (a, b) { return a - b; });
   var diasMes = Object.keys(f[2]).map(Number).sort(function (a, b) { return a - b; });
   if (diasSemana.length < 7 && diasMes.length === 31) partes.push('somente ' + (diasSemana.length === 1 ? 'aos ' + DIAS[diasSemana[0]] + 's' : 'nos dias ' + diasSemana.map(function (d) { return DIAS[d]; }).join(', ')));
-  else if (diasMes.length < 31) partes.push('somente no dia ' + diasMes.join(', ') + ' do mês');
+  else if (diasMes.length < 31 && diasSemana.length === 7) partes.push('somente no dia ' + diasMes.join(', ') + ' do mês');
+  else if (diasMes.length < 31) partes.push('no dia ' + diasMes.join(', ') + ' do mês ou ' + (diasSemana.length === 1 ? 'à ' + DIAS[diasSemana[0]] : 'às ' + diasSemana.map(function (d) { return DIAS[d]; }).join(', ')));
   if (meses.length < 12) partes.push('somente em ' + meses.map(function (m) { return MESES[m - 1]; }).join(', '));
   if (diasSemana.length === 7 && diasMes.length === 31 && meses.length === 12) partes.push('todos os dias');
   var texto = 'Roda ' + partes.join(', ') + '.';

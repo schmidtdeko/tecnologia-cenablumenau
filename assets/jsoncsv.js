@@ -17,7 +17,8 @@ function jsonToCsv(input) {
   var esc = function (v) {
     if (v === null || v === undefined) return '';
     var s = String(v);
-    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // evita fórmula de planilha no Excel
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
   var lines = [headers.map(esc).join(',')];
   rows.forEach(function (r) { lines.push(headers.map(function (h) { return esc(r[h]); }).join(',')); });
@@ -37,20 +38,38 @@ function parseCsvLine(line) {
   out.push(cur);
   return out;
 }
+function parseNumber(v) {
+  if (!/^-?(0|[1-9]\d*)(\.\d+)?$/.test(v)) return null;
+  var n = Number(v);
+  if (!isFinite(n) || String(n) !== v) return null; // preserva "0123", "1.50" e inteiros grandes
+  return n;
+}
 function parseCsv(text) {
-  var lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(function (l) { return l.trim() !== ''; });
-  if (!lines.length) return [];
-  var headers = parseCsvLine(lines[0]);
-  return lines.slice(1).map(function (line) {
-    var vals = parseCsvLine(line), obj = {};
+  var raw = String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  var rows = [], row = [], cur = '', inQ = false;
+  for (var i = 0; i < raw.length; i++) {
+    var c = raw[i];
+    if (inQ) {
+      if (c === '"') { if (raw[i + 1] === '"') { cur += '"'; i++; } else inQ = false; }
+      else cur += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  rows = rows.filter(function (r) { return !(r.length === 1 && r[0].trim() === ''); });
+  if (!rows.length) return [];
+  var headers = rows[0];
+  return rows.slice(1).map(function (vals) {
+    var obj = {};
     headers.forEach(function (h, i) {
       var v = vals[i] === undefined ? '' : vals[i];
       if (v === '') obj[h] = '';
       else if (v === 'true') obj[h] = true;
       else if (v === 'false') obj[h] = false;
       else if (v === 'null') obj[h] = null;
-      else if (/^-?\d+(\.\d+)?$/.test(v)) obj[h] = Number(v);
-      else obj[h] = v;
+      else { var n = parseNumber(v); obj[h] = n === null ? v : n; }
     });
     return obj;
   });
@@ -99,4 +118,4 @@ if (typeof document !== 'undefined') {
     });
   });
 }
-if (typeof module !== 'undefined') { module.exports = { jsonToCsv: jsonToCsv, csvToJson: csvToJson, parseCsv: parseCsv, flatten: flatten }; }
+if (typeof module !== 'undefined') { module.exports = { jsonToCsv: jsonToCsv, csvToJson: csvToJson, parseCsv: parseCsv, parseNumber: parseNumber, flatten: flatten }; }

@@ -36,6 +36,26 @@ module.exports = [
     var volta = JSON.parse(j.csvToJson(j.jsonToCsv(JSON.stringify(original))));
     assert.deepStrictEqual(volta, original);
   } },
+  { name: 'csvToJson preserva códigos com zero à esquerda e inteiros grandes', fn: function () {
+    var r = JSON.parse(j.csvToJson('codigo,grande,ok\n0123,12345678901234567890,2026'));
+    assert.strictEqual(r[0].codigo, '0123');
+    assert.strictEqual(r[0].grande, '12345678901234567890');
+    assert.strictEqual(r[0].ok, 2026);
+  } },
+  { name: 'jsonToCsv escapa célula que começaria como fórmula', fn: function () {
+    assert.strictEqual(j.jsonToCsv('[{"a":"=M+2","b":"-1 + 2","c":"@x"}]'), "a,b,c\n'=M+2,'-1 + 2,'@x");
+  } },
+  { name: 'ida e volta preserva 0123, inteiro de 20 dígitos e fórmula', fn: function () {
+    var original = [{ codigo: '0123', grande: '12345678901234567890', formula: '=M+2' }];
+    var csv = j.jsonToCsv(JSON.stringify(original));
+    var volta = JSON.parse(j.csvToJson(csv));
+    assert.strictEqual(volta[0].codigo, '0123');
+    assert.strictEqual(volta[0].grande, '12345678901234567890');
+    assert.strictEqual(volta[0].formula, "'=M+2");
+  } },
+  { name: 'parseCsv lê campo entre aspas com quebra de linha', fn: function () {
+    assert.deepStrictEqual(j.parseCsv('a,b\n"linha 1\nlinha 2",x'), [{ a: 'linha 1\nlinha 2', b: 'x' }]);
+  } },
   { name: 'flatten aninha com ponto e serializa array', fn: function () {
     assert.deepStrictEqual(j.flatten({ a: { b: 1 }, c: [1, 2] }), { 'a.b': 1, c: '[1,2]' });
   } },

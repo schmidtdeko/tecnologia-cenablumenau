@@ -4,7 +4,7 @@ Canivete suíço de ferramentas para dev, em `tecnologia.cenablumenau.com.br`.
 Site estático, sem backend, sem custo: tudo roda no navegador do visitante,
 nada é enviado para nenhum servidor.
 
-## Ferramentas (v1 + Fase 2 = 15)
+## Ferramentas (15 iniciais + 4 extras = 19)
 
 | Ferramenta | Página | O que faz |
 |---|---|---|
@@ -23,6 +23,10 @@ nada é enviado para nenhum servidor.
 | Markdown preview | `tools/markdown.html` | Renderiza Markdown ao vivo, copia HTML |
 | JSON → SQL INSERT | `tools/sqlinsert.html` | Gera INSERTs com escape |
 | Gerador de QR Code | `tools/qrcode.html` | QR offline, baixa PNG (lib MIT local) |
+| Mural privado | `mural.html` | Recado ou desenho cifrado no link, sem conta e sem servidor |
+| Biblioteca de prompts | `tools/prompts.html` | Prompts pessoais, abertos, sem senha e sem servidor |
+| Papel de parede ASCII | `tools/ascii-wallpaper.html` | Matrix, ondas, estrelas e ruído em caracteres, em tela cheia ou PNG |
+| Cartão de escambo | `tools/escambo.html` | Protótipo de cartão de troca direta em link ou QR, com cifra opcional |
 
 A home (`index.html`) tem busca com atalho `/`, chips de categoria, favoritos salvos em localStorage e contador de resultados.
 

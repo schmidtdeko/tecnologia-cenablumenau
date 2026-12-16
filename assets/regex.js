@@ -1,9 +1,40 @@
 /* Testador de Regex — funções puras + wiring do DOM */
+var REGEX_MAX_TEXTO = 50000;
+var REGEX_MAX_RISCO = 20;
+function regexRisco(pattern) {
+  /* heurística: grupo com quantificador ilimitado ou alternativa (|) que recebe +, * ou {m,} — ex.: (a+)+, (a|aa)* */
+  var p = String(pattern || ''), pilha = [], inClass = false;
+  for (var i = 0; i < p.length; i++) {
+    var c = p[i];
+    if (c === '\\') { i++; continue; }
+    if (inClass) { if (c === ']') inClass = false; continue; }
+    if (c === '[') { inClass = true; continue; }
+    if (c === '(') { pilha.push({ quant: false, alt: false }); continue; }
+    if (c === ')') {
+      var g = pilha.pop();
+      if (pilha.length && g && (g.quant || g.alt)) pilha[pilha.length - 1].quant = true;
+      if (g && (g.quant || g.alt)) {
+        var q = p[i + 1];
+        if (q === '+' || q === '*' || (q === '{' && /^\{\d*,/.test(p.slice(i + 1)))) return true;
+      }
+      continue;
+    }
+    if (c === '|') { if (pilha.length) pilha[pilha.length - 1].alt = true; continue; }
+    if (c === '+' || c === '*') { if (pilha.length) pilha[pilha.length - 1].quant = true; continue; }
+    if (c === '{' && /^\{\d*,\d*\}/.test(p.slice(i)) && pilha.length) { pilha[pilha.length - 1].quant = true; }
+  }
+  return false;
+}
 function regexTest(pattern, flags, text) {
   if (!pattern) return { ok: false, error: 'Digite um padrão.', matches: [] };
   var re;
   try { re = new RegExp(pattern, flags || ''); }
   catch (e) { return { ok: false, error: String(e && e.message || e), matches: [] }; }
+  var tamanho = String(text).length;
+  if (tamanho > REGEX_MAX_TEXTO) return { ok: false, error: 'Texto muito longo: o limite é de ' + REGEX_MAX_TEXTO + ' caracteres.', matches: [] };
+  if (regexRisco(pattern) && tamanho > REGEX_MAX_RISCO) {
+    return { ok: false, error: 'Padrão com repetição aninhada ou alternativa (ex.: (a+)+) em texto com mais de ' + REGEX_MAX_RISCO + ' caracteres pode travar a aba. Encurte o texto ou simplifique o padrão.', matches: [] };
+  }
   var matches = [], m;
   if (re.global) {
     while ((m = re.exec(text)) !== null) {
@@ -82,4 +113,4 @@ if (typeof document !== 'undefined') {
     $('btn-copiar').addEventListener('click', function () { if (padrao.value) copyText(padrao.value, $('btn-copiar')); });
   });
 }
-if (typeof module !== 'undefined') { module.exports = { regexTest: regexTest, regexExplain: regexExplain, regexHighlight: regexHighlight }; }
+if (typeof module !== 'undefined') { module.exports = { regexTest: regexTest, regexExplain: regexExplain, regexHighlight: regexHighlight, regexRisco: regexRisco }; }
