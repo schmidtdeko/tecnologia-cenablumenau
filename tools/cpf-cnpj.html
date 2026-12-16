@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validador de CPF e CNPJ — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Valida CPF e CNPJ pelos dígitos verificadores e gera números só para teste. Tudo no navegador.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tecnologia — Cena Blumenau">
+<meta property="og:url" content="https://tecnologia.cenablumenau.com.br/tools/cpf-cnpj.html">
+<meta property="og:title" content="Validador de CPF e CNPJ — Tecnologia · Cena Blumenau">
+<meta property="og:description" content="Valida CPF e CNPJ pelos dígitos verificadores e gera números só para teste. Tudo no navegador.">
+<meta property="og:image" content="https://tecnologia.cenablumenau.com.br/assets/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Validador de CPF e CNPJ: confere dígitos verificadores e gera números para teste.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Validador de CPF e CNPJ — Tecnologia · Cena Blumenau">
+<meta name="twitter:description" content="Valida CPF e CNPJ pelos dígitos verificadores e gera números só para teste. Tudo no navegador.">
+<meta name="twitter:image" content="https://tecnologia.cenablumenau.com.br/assets/og/home.png">
+<meta name="twitter:image:alt" content="Validador de CPF e CNPJ: confere dígitos verificadores e gera números para teste.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/cpf-cnpj.html">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../assets/manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Validador de CPF e CNPJ","description":"Valida CPF e CNPJ pelos dígitos verificadores e gera números só para teste. Tudo no navegador.","url":"https://tecnologia.cenablumenau.com.br/tools/cpf-cnpj.html","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"inLanguage":"pt-BR"}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">CPF · CNPJ</span>
+    <h1>Validador <span>de CPF e CNPJ</span></h1>
+    <p class="lead">Confere os dois dígitos verificadores de CPF (11 dígitos) e CNPJ (14 dígitos) e gera números só para teste.</p>
+  </section>
+  <h2><span class="n">01</span>Validar</h2>
+  <label for="entrada">CPF ou CNPJ</label>
+  <input class="field" id="entrada" spellcheck="false" inputmode="numeric" placeholder="ex.: 529.982.247-25 ou 11.222.333/0001-81" autocomplete="off">
+  <button class="btn" id="btn-validar" type="button">Validar</button>
+  <button class="btn ghost" id="btn-limpar" type="button">Limpar</button>
+  <div class="out" id="saida" hidden></div>
+
+  <h2><span class="n">02</span>Gerar para teste</h2>
+  <button class="btn" id="btn-gerar" type="button">Gerar CPF e CNPJ</button>
+  <div class="out" id="saida-gerar" hidden></div>
+  <div class="aviso"><b>Aviso:</b> os números gerados são só para teste. Não são documento de pessoa ou empresa real e a ferramenta não consulta base nenhuma.</div>
+  <p class="hint">Local: nada sai do navegador.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/cpfcnpj.js"></script>
+<script src="../assets/common.js"></script>
+</body>
+</html>

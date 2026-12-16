@@ -4,7 +4,7 @@ Canivete suíço de ferramentas para dev, em `tecnologia.cenablumenau.com.br`.
 Site estático, sem backend, sem custo: tudo roda no navegador do visitante,
 nada é enviado para nenhum servidor.
 
-## Ferramentas (15 iniciais + 4 extras = 19)
+## Ferramentas (15 iniciais + 5 extras = 20)
 
 | Ferramenta | Página | O que faz |
 |---|---|---|
@@ -27,6 +27,7 @@ nada é enviado para nenhum servidor.
 | Biblioteca de prompts | `tools/prompts.html` | Prompts pessoais, abertos, sem senha e sem servidor |
 | Papel de parede ASCII | `tools/ascii-wallpaper.html` | Matrix, ondas, estrelas e ruído em caracteres, em tela cheia ou PNG |
 | Cartão de escambo | `tools/escambo.html` | Protótipo de cartão de troca direta em link ou QR, com cifra opcional |
+| Validador de CPF e CNPJ | `tools/cpf-cnpj.html` | Confere dígitos verificadores de CPF/CNPJ e gera números só para teste |
 
 A home (`index.html`) tem busca com atalho `/`, chips de categoria, favoritos salvos em localStorage e contador de resultados.
 
@@ -40,7 +41,7 @@ recado a quem escreveu. As decisões e os limites estão em `MURAL.md`.
 ## Testar localmente
 
 ```bash
-cd ~/workspace/tecnologia-cenablumenau
+cd tecnologia-cenablumenau
 python3 -m http.server 8000
 # abrir http://localhost:8000/
 ```
@@ -49,11 +50,16 @@ Ou, sem servidor: abrir `index.html` direto no navegador (os caminhos são
 relativos; o SHA-256 do gerador precisa de HTTPS ou localhost para funcionar,
 o MD5 funciona em qualquer contexto).
 
-Testes das funções puras:
+Testes das funções puras (requer Node.js):
 
 ```bash
-node --check assets/json.js assets/jwt.js assets/gerador.js assets/timestamp.js assets/sql.js assets/regex.js assets/diff.js assets/jsoncsv.js assets/cron.js assets/whatsapp.js assets/url.js assets/case.js assets/markdown.js assets/sqlinsert.js assets/qrcode-tool.js
-node /tmp/teste-hub-fase2.js   # harness de testes da Fase 2
+node tests/run.js
+```
+
+Opcional, para checar a sintaxe dos scripts:
+
+```bash
+node --check assets/json.js assets/jwt.js assets/gerador.js assets/timestamp.js assets/sql.js assets/regex.js assets/diff.js assets/jsoncsv.js assets/cron.js assets/whatsapp.js assets/url.js assets/case.js assets/markdown.js assets/sqlinsert.js assets/qrcode-tool.js assets/cpfcnpj.js assets/favs.js
 ```
 
 ## Publicar no GitHub Pages (subdomínio)
