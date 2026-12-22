@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON → TypeScript e Python — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Cola um JSON e gera os tipos em TypeScript (interface) e Python (TypedDict), com aninhados, opcionais e nulos. Tudo no navegador.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tecnologia — Cena Blumenau">
+<meta property="og:url" content="https://tecnologia.cenablumenau.com.br/tools/json-tipos.html">
+<meta property="og:title" content="JSON → TypeScript e Python — Tecnologia · Cena Blumenau">
+<meta property="og:description" content="Cola um JSON e gera os tipos em TypeScript (interface) e Python (TypedDict), com aninhados, opcionais e nulos. Tudo no navegador.">
+<meta property="og:image" content="https://tecnologia.cenablumenau.com.br/assets/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JSON → TypeScript e Python: cola um JSON e sai com os tipos prontos.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON → TypeScript e Python — Tecnologia · Cena Blumenau">
+<meta name="twitter:description" content="Cola um JSON e gera os tipos em TypeScript (interface) e Python (TypedDict), com aninhados, opcionais e nulos. Tudo no navegador.">
+<meta name="twitter:image" content="https://tecnologia.cenablumenau.com.br/assets/og/home.png">
+<meta name="twitter:image:alt" content="JSON → TypeScript e Python: cola um JSON e sai com os tipos prontos.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/json-tipos.html">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../assets/manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JSON → TypeScript e Python","description":"Cola um JSON e gera os tipos em TypeScript (interface) e Python (TypedDict), com aninhados, opcionais e nulos. Tudo no navegador.","url":"https://tecnologia.cenablumenau.com.br/tools/json-tipos.html","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"inLanguage":"pt-BR"}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">JSON · Tipos</span>
+    <h1>JSON <span>→ tipos</span></h1>
+    <p class="lead">Cola um JSON e sai com os tipos prontos em TypeScript (<code>interface</code>) e Python (<code>TypedDict</code>): aninhados nomeados, arrays, opcionais e nulos.</p>
+  </section>
+  <label for="entrada">JSON de entrada</label>
+  <textarea class="field" id="entrada" spellcheck="false" placeholder='{"id": 1, "nome": "Wes", "tags": ["edit"]}'></textarea>
+  <div class="row">
+    <div class="col"><label for="raiz">Nome do tipo raiz</label>
+      <input class="field" id="raiz" type="text" value="Root" spellcheck="false" autocomplete="off">
+    </div>
+  </div>
+  <button class="btn" id="btn-gerar" type="button">Gerar tipos</button>
+  <button class="btn ghost" id="btn-exemplo" type="button">Exemplo</button>
+  <button class="btn ghost" id="btn-limpar" type="button">Limpar</button>
+  <div class="out erro" id="erro" hidden></div>
+  <div class="aviso" id="avisos" hidden></div>
+  <div class="chips" role="group" aria-label="Linguagem de saída">
+    <button class="chip ativo" id="aba-ts" type="button">TypeScript</button>
+    <button class="chip" id="aba-py" type="button">Python</button>
+  </div>
+  <div id="painel-ts" hidden>
+    <div class="out ok" id="saida-ts"></div>
+    <button class="btn ghost btn-mini" id="btn-copiar-ts" type="button">Copiar TypeScript</button>
+  </div>
+  <div id="painel-py" hidden>
+    <div class="out ok" id="saida-py"></div>
+    <button class="btn ghost btn-mini" id="btn-copiar-py" type="button">Copiar Python</button>
+  </div>
+  <p class="hint">Local: nada sai do navegador.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/jsontipos.js"></script>
+<script src="../assets/common.js"></script>
+</body>
+</html>
