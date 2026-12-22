@@ -1,7 +1,7 @@
 /* Runner mínimo de testes — só Node embutido, sem dependências.
    Uso: node tests/run.js (a partir da raiz do repo). */
 'use strict';
-var files = ['gerador.test.js', 'markdown.test.js', 'cron.test.js', 'sqlinsert.test.js', 'jsoncsv.test.js', 'case.test.js', 'jwt.test.js', 'regex.test.js', 'diff.test.js', 'cpfcnpj.test.js', 'favs.test.js'];
+var files = ['gerador.test.js', 'markdown.test.js', 'cron.test.js', 'sqlinsert.test.js', 'jsoncsv.test.js', 'case.test.js', 'jwt.test.js', 'regex.test.js', 'diff.test.js', 'cpfcnpj.test.js', 'favs.test.js', 'sitemap.test.js'];
 var passed = 0, failed = 0, failures = [];
 files.forEach(function (f) {
   var suite = require('./' + f);

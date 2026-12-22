@@ -62,6 +62,16 @@ Opcional, para checar a sintaxe dos scripts:
 node --check assets/json.js assets/jwt.js assets/gerador.js assets/timestamp.js assets/sql.js assets/regex.js assets/diff.js assets/jsoncsv.js assets/cron.js assets/whatsapp.js assets/url.js assets/case.js assets/markdown.js assets/sqlinsert.js assets/qrcode-tool.js assets/cpfcnpj.js assets/favs.js
 ```
 
+## Sitemap
+
+`sitemap.xml` é mantido à mão: tem a home (`/`), `mural.html` e todas as
+`tools/*.html`. Ao criar uma ferramenta nova em `tools/`, acrescente a linha
+`<url><loc>https://tecnologia.cenablumenau.com.br/tools/<arquivo>.html</loc></url>`
+no sitemap; `404.html` fica fora.
+
+`node tests/run.js` confere que o sitemap bate com os arquivos (`tests/sitemap.test.js`):
+ferramenta sem sitemap ou URL no sitemap sem arquivo faz o teste falhar.
+
 ## Publicar no GitHub Pages (subdomínio)
 
 No ar em `https://tecnologia.cenablumenau.com.br/`, servido pelo GitHub Pages a
