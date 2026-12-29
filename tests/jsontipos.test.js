@@ -272,11 +272,11 @@ module.exports = [
     assert.ok(card.indexOf('<h3>JSON → TypeScript e Python</h3>') !== -1);
     // contagem: home (cards) e README batem
     var cardsHome = (home.match(/class="card[^"]*" href="(?:tools\/|mural\.html)/g) || []).length;
-    assert.strictEqual(cardsHome, 21);
-    assert.ok(home.indexOf('21 ferramentas no navegador') !== -1);
+    assert.strictEqual(cardsHome, 22);
+    assert.ok(home.indexOf('22 ferramentas no navegador') !== -1);
     var linhas = readme.split('\n').filter(function (l) { return /^\| .* \| `(?:tools\/|mural\.html)[^`]*` \|/.test(l); });
-    assert.strictEqual(linhas.length, 21);
-    assert.ok(readme.indexOf('= 21)') !== -1);
+    assert.strictEqual(linhas.length, 22);
+    assert.ok(readme.indexOf('= 22)') !== -1);
     assert.ok(readme.indexOf('| `tools/json-tipos.html` |') !== -1);
     assert.ok(sitemap.indexOf('<loc>https://tecnologia.cenablumenau.com.br/tools/json-tipos.html</loc>') !== -1);
   } },
