@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Pix (BR Code) — Tecnologia · Cena Blumenau</title>
+<meta name="description" content="Monta o Pix copia-e-cola (BR Code / EMV) a partir da chave, nome, cidade, valor e descrição, com CRC16 correto. Tudo no navegador.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tecnologia — Cena Blumenau">
+<meta property="og:url" content="https://tecnologia.cenablumenau.com.br/tools/pix.html">
+<meta property="og:title" content="Gerador de Pix (BR Code) — Tecnologia · Cena Blumenau">
+<meta property="og:description" content="Monta o Pix copia-e-cola (BR Code / EMV) a partir da chave, nome, cidade, valor e descrição, com CRC16 correto. Tudo no navegador.">
+<meta property="og:image" content="https://tecnologia.cenablumenau.com.br/assets/og/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gerador de Pix (BR Code): monta o Pix copia-e-cola no navegador.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gerador de Pix (BR Code) — Tecnologia · Cena Blumenau">
+<meta name="twitter:description" content="Monta o Pix copia-e-cola (BR Code / EMV) a partir da chave, nome, cidade, valor e descrição, com CRC16 correto. Tudo no navegador.">
+<meta name="twitter:image" content="https://tecnologia.cenablumenau.com.br/assets/og/home.png">
+<meta name="twitter:image:alt" content="Gerador de Pix (BR Code): monta o Pix copia-e-cola no navegador.">
+<link rel="canonical" href="https://tecnologia.cenablumenau.com.br/tools/pix.html">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../assets/manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gerador de Pix (BR Code)","description":"Monta o Pix copia-e-cola (BR Code / EMV) a partir da chave, nome, cidade, valor e descrição, com CRC16 correto. Tudo no navegador.","url":"https://tecnologia.cenablumenau.com.br/tools/pix.html","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"inLanguage":"pt-BR"}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><span class="brand-mark">⌘</span>tecnologia<span><small>.cenablumenau.com.br</small></span></a>
+  <nav><a href="../index.html">todas as ferramentas</a></nav>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../index.html">← Voltar ao hub</a>
+  <section class="tool-head">
+    <span class="eyebrow">Pix · BR Code</span>
+    <h1>Gerador <span>de Pix</span></h1>
+    <p class="lead">Monta o Pix copia-e-cola (BR Code / EMV) com chave, nome, cidade, valor e descrição — com CRC16 correto para colar no app do banco.</p>
+  </section>
+  <label for="chave">Chave Pix</label>
+  <input class="field" id="chave" type="text" spellcheck="false" placeholder="CPF, CNPJ, e-mail, +55 telefone ou chave aleatória (EVP)" autocomplete="off">
+  <div class="row">
+    <div class="col"><label for="nome">Nome do recebedor</label>
+      <input class="field" id="nome" type="text" spellcheck="false" placeholder="Loja Exemplo" autocomplete="off">
+    </div>
+    <div class="col"><label for="cidade">Cidade</label>
+      <input class="field" id="cidade" type="text" spellcheck="false" placeholder="Blumenau" autocomplete="off">
+    </div>
+  </div>
+  <div class="row">
+    <div class="col"><label for="valor">Valor (opcional)</label>
+      <input class="field" id="valor" type="text" inputmode="decimal" placeholder="12,50" autocomplete="off">
+    </div>
+    <div class="col"><label for="descricao">Descrição (opcional)</label>
+      <input class="field" id="descricao" type="text" spellcheck="false" placeholder="Pedido 123" autocomplete="off">
+    </div>
+  </div>
+  <button class="btn" id="btn-gerar" type="button">Gerar Pix copia-e-cola</button>
+  <button class="btn ghost" id="btn-exemplo" type="button">Exemplo</button>
+  <button class="btn ghost" id="btn-limpar" type="button">Limpar</button>
+  <div class="out erro" id="erro" hidden></div>
+  <div class="aviso" id="avisos" hidden></div>
+  <div class="out ok" id="saida" hidden></div>
+  <div class="chips"><button class="btn ghost btn-mini" id="btn-copiar" type="button">Copiar Pix copia-e-cola</button></div>
+  <div class="qr-wrap"><canvas id="qr" style="display:none;max-width:100%;height:auto"></canvas></div>
+  <p class="hint">Local: nada sai do navegador. Nome e cidade são truncados em 25 e 15 caracteres e saem sem acento; descrição em 40. Confira o recebedor no app do banco antes de pagar.</p>
+  <footer>Tecnologia — Cena Blumenau · <a href="../index.html">voltar ao hub</a></footer>
+</main>
+<script src="../assets/pix.js"></script>
+<script src="../assets/qrcode.min.js"></script>
+<script src="../assets/common.js"></script>
+</body>
+</html>

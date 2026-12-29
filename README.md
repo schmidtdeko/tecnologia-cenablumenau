@@ -4,7 +4,7 @@ Canivete suíço de ferramentas para dev, em `tecnologia.cenablumenau.com.br`.
 Site estático, sem backend, sem custo: tudo roda no navegador do visitante,
 nada é enviado para nenhum servidor.
 
-## Ferramentas (15 iniciais + 6 extras = 21)
+## Ferramentas (15 iniciais + 7 extras = 22)
 
 | Ferramenta | Página | O que faz |
 |---|---|---|
@@ -29,6 +29,7 @@ nada é enviado para nenhum servidor.
 | Cartão de escambo | `tools/escambo.html` | Protótipo de cartão de troca direta em link ou QR, com cifra opcional |
 | Validador de CPF e CNPJ | `tools/cpf-cnpj.html` | Confere dígitos verificadores de CPF/CNPJ e gera números só para teste |
 | JSON → TypeScript e Python | `tools/json-tipos.html` | Gera interface TypeScript e TypedDict Python a partir de um JSON |
+| Gerador de Pix (BR Code) | `tools/pix.html` | Monta o Pix copia-e-cola (chave, nome, cidade, valor, descrição) com CRC16 correto |
 
 A home (`index.html`) tem busca com atalho `/`, chips de categoria, favoritos salvos em localStorage e contador de resultados.
 
@@ -60,7 +61,7 @@ node tests/run.js
 Opcional, para checar a sintaxe dos scripts:
 
 ```bash
-node --check assets/json.js assets/jwt.js assets/gerador.js assets/timestamp.js assets/sql.js assets/regex.js assets/diff.js assets/jsoncsv.js assets/cron.js assets/whatsapp.js assets/url.js assets/case.js assets/markdown.js assets/sqlinsert.js assets/qrcode-tool.js assets/cpfcnpj.js assets/favs.js assets/jsontipos.js
+node --check assets/json.js assets/jwt.js assets/gerador.js assets/timestamp.js assets/sql.js assets/regex.js assets/diff.js assets/jsoncsv.js assets/cron.js assets/whatsapp.js assets/url.js assets/case.js assets/markdown.js assets/sqlinsert.js assets/qrcode-tool.js assets/cpfcnpj.js assets/favs.js assets/jsontipos.js assets/pix.js
 ```
 
 ## Sitemap
@@ -92,4 +93,5 @@ partir da branch `main` (root) do repositório
   nunca deve ser colado.
 - MD5: só para checagem legada. Para senha, use bcrypt/argon2 no servidor.
 - QR Code: biblioteca `qrcode-generator` (MIT, kazuhikoarase) vendida localmente em `assets/qrcode.min.js` — funciona offline, sem CDN.
+- Pix (BR Code): o payload é montado no navegador com CRC16; nada sai da máquina. Nome e cidade saem sem acento, truncados em 25 e 15 caracteres (descrição em 40). Confira o recebedor no app do banco antes de pagar.
 - Design: referências IT-Tools, ToolCove, CyberChef, DevToys e fjordtools (ver `50-ferramentas.md`).
